@@ -7,10 +7,23 @@ filters plus one numeric filter survive translation from the **legacy Vertex AI
 Vector Search JSONL input schema** into Qdrant points/payload. It is **not** a
 Google Cloud export, an ANN recall benchmark or a completed migration test.
 
-Run `python3 prepare_fixture.py` to generate four files in `generated/`.
+From the repository root, run:
+
+```bash
+python3 scripts/prepare_fixture.py
+git diff --exit-code -- datasets/synthetic-v1/vertex-datapoints.jsonl \
+  datasets/synthetic-v1/qdrant-points.json \
+  datasets/synthetic-v1/queries.json \
+  datasets/synthetic-v1/manifest.json
+```
+
+The script writes four files directly into `datasets/synthetic-v1/`, replacing
+those existing files. It prints `result: PASS` with `point_count: 12` and
+`queries: 4` when its internal checks succeed; `git diff --exit-code` additionally
+verifies that regeneration did not change the committed fixture files.
 Python 3 standard library only; no cloud account, API key or spending required.
 
-Generated files:
+Generated files (all in `datasets/synthetic-v1/`):
 
 - `vertex-datapoints.jsonl`: Google's legacy Vector Search v1 input format.
 - `qdrant-points.json`: Qdrant points with deterministic UUIDv5 identifiers;
