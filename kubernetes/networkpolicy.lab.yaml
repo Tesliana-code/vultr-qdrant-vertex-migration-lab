@@ -1,0 +1,51 @@
+# Candidate isolation policy; apply ONLY if CNI enforces Kubernetes NetworkPolicy.
+# Labels are based on release=qdrant, name=qdrant; verify actual pod labels first.
+# Add other explicitly required destinations after observing traffic.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: qdrant-lab-restrict
+  namespace: qdrant-lab
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: qdrant
+      app.kubernetes.io/instance: qdrant
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: qdrant
+              app.kubernetes.io/instance: qdrant
+      ports:
+        - protocol: TCP
+          port: 6335
+        - protocol: TCP
+          port: 6333
+        - protocol: TCP
+          port: 6334
+    - from:
+        - podSelector:
+            matchLabels:
+              qdrant-lab-client: "allowed"
+      ports:
+        - protocol: TCP
+          port: 6333
+        - protocol: TCP
+          port: 6334
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: qdrant
+              app.kubernetes.io/instance: qdrant
+      ports:
+        - protocol: TCP
+          port: 6335
+        - protocol: TCP
+          port: 6333
+        - protocol: TCP
+          port: 6334
