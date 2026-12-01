@@ -59,9 +59,28 @@ HTTP 503 on readiness and the logs reported an unexpected replica state.
 We preserve this partial result for read-only inspection. The fixed script
 also checks all logical shards, not just shard 0, and uses the recommended
 three-shard layout. **Do not rerun the driver against the existing Compose
-project, delete its collection/volumes, or claim LOCAL PASS.** Collect the
-collection and shard-state diagnostics first; any reset needs a separate,
-narrowly authorized procedure.
+project, delete its collection/volumes, or claim LOCAL PASS.** The later
+read-only collection audit found **all three peers green, three Active
+replicas, zero points and zero transfers**. Thus the first attempt did not
+upload any vectors and there is no reason to destroy its evidence.
+
+The reviewed restart path is to keep all three containers and the original
+empty `vcd2105_failover_v1` collection, then create a **new** collection with
+the corrected three-shard layout:
+
+```bash
+git pull --ff-only
+python3 -m unittest discover -s tests -p 'test_qdrant_failover_offline.py' -v
+bash scripts/run_qdrant_failover.sh --reuse-existing --collection vcd2105_failover_v2
+```
+
+`--reuse-existing` refuses any project without exactly three running
+q1/q2/q3 services or where a peer's readiness check fails. The checker
+requires a fresh collection name absent on all peers, and waits for stable
+Raft consensus; it never modifies the old `v1` collection. If any check
+fails, stop and inspect the output without deleting volumes. Only mark
+LOCAL PASS after real baseline, q2-stop, degraded and recovered phases all
+pass. The original `:6333` Qdrant and its saved snapshot are independent.
 
 ## After the run
 
