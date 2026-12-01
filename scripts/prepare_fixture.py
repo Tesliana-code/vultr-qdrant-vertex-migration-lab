@@ -5,7 +5,7 @@ import json
 import pathlib
 import uuid
 
-OUT = pathlib.Path(__file__).resolve().parent / "generated"
+OUT = pathlib.Path(__file__).resolve().parent.parent / "datasets" / "synthetic-v1"
 DIM = 8
 NS = uuid.UUID("85376218-bb8a-4355-958f-b7610d3ab4d5")
 
