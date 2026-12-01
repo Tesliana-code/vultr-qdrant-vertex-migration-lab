@@ -24,6 +24,8 @@ class FailoverOfflineTests(unittest.TestCase):
         self.stopped = None
         self.writes = []
         self.collection_exists = False
+        self.initially_empty = False
+        self.bad_vectors = False
         self.replica_layout = {0: (11, 22), 1: (22, 33), 2: (33, 11)}
         failover.COLLECTION = "vcd2105_failover_v1"
 
@@ -33,7 +35,7 @@ class FailoverOfflineTests(unittest.TestCase):
         if method in ("PUT", "POST") and path.endswith("/points?wait=true"):
             self.writes.append((base, path, method))
             return {"status": "ok", "result": {"status": "completed"}}
-        if method == "PUT" and path.endswith("/vcd2105_failover_v1"):
+        if method == "PUT" and path.endswith("/" + failover.COLLECTION):
             self.writes.append((base, path, method, body, timeout))
             return {"status": "ok", "result": True}
         if path == "/readyz":
@@ -55,6 +57,8 @@ class FailoverOfflineTests(unittest.TestCase):
                                                  for i in replicas if i != who],
                                "shard_transfers": []}}
         if path.endswith("/points/scroll"):
+            if self.initially_empty and body["limit"] == 1:
+                return {"result": {"points": [], "next_page_offset": None}}
             import math
             stored = []
             for p in self.points:
@@ -69,9 +73,13 @@ class FailoverOfflineTests(unittest.TestCase):
             ids = set(case["expected_ids"])
             return {"result": {"points": [{"payload": p["payload"]}
                                           for p in self.points if p["payload"]["source_id"] in ids]}}
-        if path.endswith("/vcd2105_failover_v1"):
-            return {"result": {"status": "green", "points_count": 12,
-                               "config": {"params": {"vectors": {"size": 8, "distance": "Cosine"},
+        if path.endswith("/" + failover.COLLECTION):
+            has_upsert = any(w[1].endswith("/points?wait=true") for w in self.writes)
+            return {"result": {"status": "green",
+                               "points_count": 0 if self.initially_empty and not has_upsert else 12,
+                               "indexed_vectors_count": 0,
+                               "config": {"params": {"vectors": {"size": 16 if self.bad_vectors else 8,
+                                                                  "distance": "Cosine"},
                                                      "shard_number": 3,
                                                      "replication_factor": 2,
                                                      "write_consistency_factor": 2}}}}
@@ -83,10 +91,14 @@ class FailoverOfflineTests(unittest.TestCase):
                          endpoints=",".join(self.ports), failed_endpoint=self.ports[1],
                          fixture_dir=ROOT / "datasets/synthetic-v1", timeout=5)
 
-    def execute(self, phase):
+    def execute(self, phase, *, collection=None):
+        args = self.args(phase)
+        if collection:
+            args.collection = collection
         with (patch.object(failover, "request", side_effect=self.fake_request),
+              patch.object(failover.time, "sleep", return_value=None),
               contextlib.redirect_stdout(io.StringIO())):
-            failover.run(self.args(phase))
+            failover.run(args)
 
     def test_pinned_fixtures(self):
         self.assertEqual(len(self.points), 12)
@@ -104,6 +116,39 @@ class FailoverOfflineTests(unittest.TestCase):
         self.collection_exists = True
         with self.assertRaisesRegex(failover.CheckFailed, "already exists"):
             self.execute("setup")
+        self.assertEqual(self.writes, [])
+
+    def test_seed_existing_empty_green_committed_collection(self):
+        self.initially_empty = True
+        self.collection_exists = True
+        self.execute("seed-existing", collection="vcd2105_failover_v2")
+        self.assertEqual(len(self.writes), 1)
+        self.assertTrue(self.writes[0][1].endswith("/points?wait=true"))
+
+    def test_seed_existing_refuses_nonempty_collection(self):
+        self.collection_exists = True
+        with self.assertRaisesRegex(failover.CheckFailed, "not empty"):
+            self.execute("seed-existing", collection="vcd2105_failover_v2")
+        self.assertEqual(self.writes, [])
+
+    def test_seed_existing_refuses_absent_collection(self):
+        self.initially_empty = True
+        with self.assertRaisesRegex(failover.CheckFailed, "absent"):
+            self.execute("seed-existing", collection="vcd2105_failover_v2")
+        self.assertEqual(self.writes, [])
+
+    def test_seed_existing_refuses_unexpected_vector_config(self):
+        self.initially_empty = True
+        self.collection_exists = True
+        self.bad_vectors = True
+        with self.assertRaisesRegex(failover.CheckFailed, "config mismatch"):
+            self.execute("seed-existing", collection="vcd2105_failover_v2")
+        self.assertEqual(self.writes, [])
+
+    def test_seed_existing_refuses_original_v1(self):
+        self.initially_empty = True
+        with self.assertRaisesRegex(failover.CheckFailed, "preserved first-attempt"):
+            self.execute("seed-existing")
         self.assertEqual(self.writes, [])
 
     def test_baseline(self):
@@ -169,6 +214,7 @@ class FailoverOfflineTests(unittest.TestCase):
                 raise TimeoutError("timed out")
             return original(base, path, **kwargs)
         with (patch.object(failover, "request", side_effect=fail_create),
+              patch.object(failover.time, "sleep", return_value=None),
               contextlib.redirect_stdout(io.StringIO())):
             with self.assertRaisesRegex(failover.CheckFailed, "outcome is UNKNOWN"):
                 failover.run(self.args("setup"))
