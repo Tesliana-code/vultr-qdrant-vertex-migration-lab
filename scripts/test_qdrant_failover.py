@@ -95,30 +95,39 @@ def query_conditions(filters):
     return result
 
 
-def peers(base):
+def cluster_info(base):
     result = request(base, "/cluster")["result"]
     require(result["status"] == "enabled", f"Distributed mode disabled on {base}")
     identities = {int(peer) for peer in result["peers"]}
     require(len(identities) == 3, f"Expected three peers on {base}, saw {len(identities)}")
     require(int(result["peer_id"]) in identities, f"Missing local peer on {base}")
-    return identities
+    return result
 
 
-def replicated(base, *, minimum):
+def peers(base):
+    return {int(peer) for peer in cluster_info(base)["peers"]}
+
+
+def replicated(base, *, minimum, live_peer_ids):
+    """Require a live, distinct replica on every logical shard, not just shard 0."""
     result = request(base, f"/collections/{COLLECTION}/cluster")["result"]
-    local = result.get("local_shards", [])
-    remote = result.get("remote_shards", [])
-    active = {}
-    for shard in local + remote:
+    require(not result.get("shard_transfers"),
+            f"Shard transfers still in progress on {base}: {result['shard_transfers']}")
+    active = {shard_id: set() for shard_id in range(3)}
+    for shard in result.get("local_shards", []) + result.get("remote_shards", []):
         if shard.get("state") != "Active":
             continue
-        if shard.get("shard_id") != 0:
+        shard_id = shard.get("shard_id")
+        if shard_id not in active:
             continue
         peer_id = int(shard.get("peer_id", result["peer_id"]))
-        active[peer_id] = shard
-    require(len(active) >= minimum,
-            f"Only {len(active)} active shard-0 replicas on {base}; need {minimum}")
-    return set(active)
+        if peer_id in live_peer_ids:
+            active[shard_id].add(peer_id)
+    for shard_id, active_peers in active.items():
+        require(len(active_peers) >= minimum,
+                f"Only {len(active_peers)} live Active replicas of shard {shard_id} "
+                f"on {base}; need {minimum}")
+    return active
 
 
 def verify_data(base, points, cases, *, require_green):
@@ -127,8 +136,13 @@ def verify_data(base, points, cases, *, require_green):
     result = request(base, path)["result"]
     if require_green:
         require(result["status"] == "green", f"Not green on {base}: {result['status']}")
-    require(result["config"]["params"]["vectors"] ==
+    params = result["config"]["params"]
+    require(params["vectors"] ==
             {"size": 8, "distance": "Cosine"}, f"Vector config mismatch on {base}")
+    require(params["shard_number"] == 3 and params["replication_factor"] == 2,
+            f"Unexpected shard/replica layout on {base}")
+    require(params["write_consistency_factor"] == 2,
+            f"Unexpected write consistency on {base}")
     require(result["points_count"] == 12, f"Point count mismatch on {base}")
     canonical = {p["id"]: p for p in points}
     response = request(base, path + "/points/scroll", method="POST",
@@ -196,39 +210,69 @@ def run(args):
             raise CheckFailed("Failed endpoint remains reachable; no failure was observed")
 
     if args.phase == "setup":
+        stable_checks = 0
         def wait_peers():
-            all_ids = [peers(base) for base in bases]
-            require(all(x == all_ids[0] for x in all_ids), "Peers disagree on membership")
-        wait_for("three stable peers", args.timeout, wait_peers)
+            nonlocal stable_checks
+            try:
+                infos = [cluster_info(base) for base in bases]
+                members = [{int(peer) for peer in info["peers"]} for info in infos]
+                require(all(ids == members[0] for ids in members),
+                        "Peers disagree on membership")
+                raft = [info["raft_info"] for info in infos]
+                leaders = {int(item["leader"]) for item in raft}
+                require(len(leaders) == 1 and next(iter(leaders)) in members[0],
+                        "Raft leader not consistent across peers")
+                require(all(item["pending_operations"] == 0 for item in raft),
+                        "Raft still has pending operations")
+                for base in bases:
+                    require("ready" in request(base, "/readyz").lower(),
+                            f"Peer not yet ready: {base}")
+            except (CheckFailed, KeyError, ValueError, urllib.error.URLError,
+                    TimeoutError, OSError):
+                stable_checks = 0
+                raise
+            stable_checks += 1
+            require(stable_checks >= 3,
+                    f"Waiting for stable consensus checks ({stable_checks}/3)")
+        wait_for("stable three-peer Raft consensus", args.timeout, wait_peers)
         for base in bases:
             exists = request(base, f"/collections/{COLLECTION}/exists")["result"]["exists"]
             require(exists is False, "Collection already exists; refusing to change existing data")
         settings = {"vectors": {"size": 8, "distance": "Cosine"},
-                    "shard_number": 1, "replication_factor": 3,
+                    "shard_number": 3, "replication_factor": 2,
                     "write_consistency_factor": 2}
-        reply = request(bases[0], f"/collections/{COLLECTION}",
-                        method="PUT", body=settings)
+        try:
+            reply = request(bases[0], f"/collections/{COLLECTION}",
+                            method="PUT", body=settings, timeout=90)
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            raise CheckFailed("Collection CREATE outcome is UNKNOWN; Qdrant may commit "
+                              "after a client timeout. Inspect all three peers; do not "
+                              f"retry or delete automatically. Detail: {exc}") from exc
         require(reply.get("status") == "ok" and reply.get("result") is True,
                 "Collection creation was not confirmed")
-        print("PASS isolated replicated collection created (1 shard, 3 replicas)")
+        print("PASS isolated replicated collection created (3 shards, 2 replicas each)")
         def ready_replicas():
+            ids = {int(cluster_info(base)["peer_id"]) for base in bases}
             for base in bases:
-                replicated(base, minimum=3)
-        wait_for("3 active replicas", args.timeout, ready_replicas)
+                replicated(base, minimum=2, live_peer_ids=ids)
+        wait_for("2 active replicas per shard", args.timeout, ready_replicas)
         reply = request(bases[0], f"/collections/{COLLECTION}/points?wait=true",
-                        method="PUT", body={"points": points})
+                        method="PUT", body={"points": points}, timeout=60)
         require(reply.get("status") == "ok" and
                 reply.get("result", {}).get("status") == "completed",
                 "Upsert not confirmed")
         print("PASS 12 fixture points uploaded")
 
     def verify():
-        if args.phase != "degraded":
-            all_ids = [peers(base) for base in bases]
-            require(all(x == all_ids[0] for x in all_ids),
-                    "Peers disagree on membership")
+        infos = [cluster_info(base) for base in active_bases]
+        all_ids = [{int(peer) for peer in info["peers"]} for info in infos]
+        require(all(x == all_ids[0] for x in all_ids),
+                "Peers disagree on membership")
+        live_ids = {int(info["peer_id"]) for info in infos}
+        require(len(live_ids) == len(active_bases), "Expected distinct live peer IDs")
         for base in active_bases:
-            replicated(base, minimum=2 if args.phase == "degraded" else 3)
+            replicated(base, minimum=1 if args.phase == "degraded" else 2,
+                       live_peer_ids=live_ids)
             verify_data(base, points, cases, require_green=args.phase != "degraded")
 
     wait_for(args.phase + " correctness", args.timeout, verify)
