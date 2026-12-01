@@ -1,4 +1,4 @@
-# VCD-2105 — three-peer Qdrant failover experiment (prepared, NOT YET HOST-TESTED)
+# VCD-2105 — three-peer Qdrant failover experiment (NOT YET PASSED)
 
 This experiment is separate from the already-verified single-node Docker container
 `vcd2105-qdrant` (`127.0.0.1:6333`) and the saved snapshot. Its purpose is
@@ -29,24 +29,39 @@ The driver:
 2. Starts three isolated Qdrant v1.20.2 services with three **separate** named
    data volumes. Only REST ports `127.0.0.1:6343..6345` are published; the
    inter-peer `6335` port is **not** published to the host.
-3. Checks all three Raft peers have joined before creating anything.
+3. Waits for three consistent Raft memberships, one leader, zero pending
+   operations, all peers ready, and three consecutive stable checks before
+   creating anything.
 4. Refuses to overwrite an existing `vcd2105_failover_v1` collection. Creates
-   that new collection with one shard, replication factor 3 and write
-   consistency factor 2; uploads the canonical 12-point fixture.
-5. Verifies three active replicas, all 12 canonical IDs, exact payloads,
+   that new collection with **three logical shards**, replication factor **2**
+   (six physical shard replicas) and write consistency factor 2; uploads the
+   canonical 12-point fixture. A collection create request has a 90-second
+   client deadline and **is never retried automatically**, because a timeout
+   does not prove the server rejected it.
+5. Verifies **both replicas on every shard**, all 12 canonical IDs, exact payloads,
    normalized vectors, and all four filtering results from **each peer**.
 6. Stops only the q2 container, confirms its endpoint is unreachable, and
-   verifies two surviving active replicas and the exact data from q1 and q3.
-7. Restarts q2 using its preserved volume, then verifies three replicas and
-   all canonical data and filters across all three peers again.
+   verifies at least one **live** replica per shard (excluding stale metadata
+   for the stopped peer), and the exact data from q1 and q3.
+7. Restarts q2 using its preserved volume, then verifies two replicas per
+   shard and all canonical data and filters across all three peers again.
 
 The script never calls `docker compose down -v`, removes a volume, deletes
 an account/cluster, contacts a cloud service, or touches the original Qdrant
 container and snapshot. On failure it exits nonzero and tries to restart q2,
 leaving the isolated environment and its data for inspection.
 
-**This file records preparation only. Do not mark failover PASS based on its
-offline unit tests.** Actual evidence requires the full Docker run output.
+**2026-12-01 first local run: FAIL, not a failover result.** The old script
+used an 8-second HTTP deadline for collection creation; Qdrant returned HTTP
+200 after 23.6 seconds, so the client timed out and did not upload any points.
+All three peers subsequently reported the collection existed, but q2/q3 stayed
+HTTP 503 on readiness and the logs reported an unexpected replica state.
+We preserve this partial result for read-only inspection. The fixed script
+also checks all logical shards, not just shard 0, and uses the recommended
+three-shard layout. **Do not rerun the driver against the existing Compose
+project, delete its collection/volumes, or claim LOCAL PASS.** Collect the
+collection and shard-state diagnostics first; any reset needs a separate,
+narrowly authorized procedure.
 
 ## After the run
 
@@ -94,7 +109,7 @@ remain unimplemented/not verified here.
 ## Acceptance and evidence classification
 
 - **Offline checks:** unit tests and code/Compose validation only.
-- **LOCAL PASS:** three real local peers and 3 replicas, data correctness,
+- **LOCAL PASS:** three real local peers and 2 replicas of each of 3 shards, data correctness,
   q2 confirmed stopped, q1/q3 still answer, q2 recovers with 12/12 and 4/4.
 - **VKE PASS:** separate later run of the same checks against actual Vultr
   Kubernetes peers, including network/security prerequisites. Local PASS
