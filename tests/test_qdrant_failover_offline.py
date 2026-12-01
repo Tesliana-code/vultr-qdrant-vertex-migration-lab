@@ -24,6 +24,7 @@ class FailoverOfflineTests(unittest.TestCase):
         self.stopped = None
         self.writes = []
         self.collection_exists = False
+        self.replica_layout = {0: (11, 22), 1: (22, 33), 2: (33, 11)}
         failover.COLLECTION = "vcd2105_failover_v1"
 
     def fake_request(self, base, path, *, method="GET", body=None, timeout=8):
@@ -33,22 +34,26 @@ class FailoverOfflineTests(unittest.TestCase):
             self.writes.append((base, path, method))
             return {"status": "ok", "result": {"status": "completed"}}
         if method == "PUT" and path.endswith("/vcd2105_failover_v1"):
-            self.writes.append((base, path, method))
+            self.writes.append((base, path, method, body, timeout))
             return {"status": "ok", "result": True}
         if path == "/readyz":
             return "all shards are ready"
         if path == "/cluster":
             return {"result": {"status": "enabled", "peer_id": self.peer_ids[self.ports.index(base)],
-                               "peers": {str(i): {"uri": f"http://n{i}:6335"} for i in self.peer_ids}}}
+                               "peers": {str(i): {"uri": f"http://n{i}:6335"} for i in self.peer_ids},
+                               "raft_info": {"leader": 11, "pending_operations": 0}}}
         if path.endswith("/exists"):
             return {"result": {"exists": self.collection_exists}}
         if path.endswith("/cluster"):
             who = self.peer_ids[self.ports.index(base)]
-            active = [i for i in self.peer_ids if self.ports[self.peer_ids.index(i)] != self.stopped]
             return {"result": {"peer_id": who,
-                               "local_shards": [{"shard_id": 0, "state": "Active"}],
-                               "remote_shards": [{"peer_id": i, "shard_id": 0, "state": "Active"}
-                                                 for i in active if i != who]}}
+                               "local_shards": [{"shard_id": sid, "state": "Active"}
+                                                for sid, replicas in self.replica_layout.items()
+                                                if who in replicas],
+                               "remote_shards": [{"peer_id": i, "shard_id": sid, "state": "Active"}
+                                                 for sid, replicas in self.replica_layout.items()
+                                                 for i in replicas if i != who],
+                               "shard_transfers": []}}
         if path.endswith("/points/scroll"):
             import math
             stored = []
@@ -66,7 +71,10 @@ class FailoverOfflineTests(unittest.TestCase):
                                           for p in self.points if p["payload"]["source_id"] in ids]}}
         if path.endswith("/vcd2105_failover_v1"):
             return {"result": {"status": "green", "points_count": 12,
-                               "config": {"params": {"vectors": {"size": 8, "distance": "Cosine"}}}}}
+                               "config": {"params": {"vectors": {"size": 8, "distance": "Cosine"},
+                                                     "shard_number": 3,
+                                                     "replication_factor": 2,
+                                                     "write_consistency_factor": 2}}}}
         raise AssertionError(f"Unexpected request {method} {path}")
 
     def args(self, phase):
@@ -87,6 +95,10 @@ class FailoverOfflineTests(unittest.TestCase):
     def test_setup_new_collection(self):
         self.execute("setup")
         self.assertEqual(len(self.writes), 2)
+        create = self.writes[0]
+        self.assertEqual(create[3]["shard_number"], 3)
+        self.assertEqual(create[3]["replication_factor"], 2)
+        self.assertEqual(create[4], 90)
 
     def test_no_existing_collection_mutation(self):
         self.collection_exists = True
@@ -114,12 +126,53 @@ class FailoverOfflineTests(unittest.TestCase):
         original = self.fake_request
         def wrong(base, path, **kwargs):
             r = original(base, path, **kwargs)
-            if path.endswith("/cluster"):
-                r["result"]["remote_shards"] = []
+            if path.endswith("/collections/vcd2105_failover_v1/cluster"):
+                r["result"]["remote_shards"] = [s for s in r["result"]["remote_shards"]
+                                                 if s["shard_id"] != 1]
             return r
         with patch.object(failover, "request", side_effect=wrong):
-            with self.assertRaisesRegex(failover.CheckFailed, "Only 1 active"):
-                failover.replicated(self.ports[0], minimum=3)
+            with self.assertRaisesRegex(failover.CheckFailed, "shard 1"):
+                failover.replicated(self.ports[0], minimum=2,
+                                    live_peer_ids=set(self.peer_ids))
+
+    def test_degraded_excludes_stale_stopped_replica(self):
+        # Qdrant may still describe an offline replica as Active in cluster metadata.
+        self.stopped = self.ports[1]
+        with (patch.object(failover, "request", side_effect=self.fake_request),
+              contextlib.redirect_stdout(io.StringIO())):
+            replicas = failover.replicated(self.ports[0], minimum=1,
+                                          live_peer_ids={11, 33})
+        self.assertEqual(replicas[0], {11})
+        self.assertEqual(replicas[1], {33})
+
+    def test_missing_shard_refused(self):
+        original = self.fake_request
+        def wrong(base, path, **kwargs):
+            r = original(base, path, **kwargs)
+            if path.endswith("/collections/vcd2105_failover_v1/cluster"):
+                r["result"]["local_shards"] = [s for s in r["result"]["local_shards"]
+                                               if s["shard_id"] != 2]
+                r["result"]["remote_shards"] = [s for s in r["result"]["remote_shards"]
+                                                if s["shard_id"] != 2]
+            return r
+        with patch.object(failover, "request", side_effect=wrong):
+            with self.assertRaisesRegex(failover.CheckFailed, "shard 2"):
+                failover.replicated(self.ports[0], minimum=1,
+                                    live_peer_ids=set(self.peer_ids))
+
+    def test_create_timeout_does_not_retry(self):
+        original = self.fake_request
+        calls = []
+        def fail_create(base, path, **kwargs):
+            if kwargs.get("method") == "PUT" and path.endswith("/vcd2105_failover_v1"):
+                calls.append((base, path))
+                raise TimeoutError("timed out")
+            return original(base, path, **kwargs)
+        with (patch.object(failover, "request", side_effect=fail_create),
+              contextlib.redirect_stdout(io.StringIO())):
+            with self.assertRaisesRegex(failover.CheckFailed, "outcome is UNKNOWN"):
+                failover.run(self.args("setup"))
+        self.assertEqual(len(calls), 1)
 
     def test_wrong_filter_results(self):
         original = self.fake_request
