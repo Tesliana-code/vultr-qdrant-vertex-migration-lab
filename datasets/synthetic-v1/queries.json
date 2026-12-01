@@ -1,0 +1,83 @@
+[
+  {
+    "name": "all_operations",
+    "vector": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "filters": {
+      "category": "operations"
+    },
+    "expected_ids": [
+      "doc-001",
+      "doc-002",
+      "doc-003",
+      "doc-010"
+    ]
+  },
+  {
+    "name": "public_security",
+    "vector": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "filters": {
+      "category": "security",
+      "visibility": "public"
+    },
+    "expected_ids": [
+      "doc-004",
+      "doc-006"
+    ]
+  },
+  {
+    "name": "recent_public_analytics",
+    "vector": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "filters": {
+      "category": "analytics",
+      "visibility": "public",
+      "year_gte": 2026
+    },
+    "expected_ids": [
+      "doc-009"
+    ]
+  },
+  {
+    "name": "empty_filter",
+    "vector": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "filters": {
+      "category": "does-not-exist"
+    },
+    "expected_ids": []
+  }
+]
