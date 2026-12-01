@@ -44,6 +44,32 @@ Queries used `POST /collections/vcd2105_synthetic_v1/points/query`, the fixture'
 
 Observed test conclusion: **`SUMMARY: 4/4 PASS`**.
 
+## Repeatable checker verified on the live local instance
+
+After adding [`scripts/test_qdrant_local.py`](../../scripts/test_qdrant_local.py) in commit
+`7ae40d4178cb9c0826b5f8c4dbcccdeee93d6607`, the Founder ran that exact
+commit's script in Ubuntu WSL through an authenticated GitHub CLI with
+`--github-fixtures`. The script is read-only and checked the canonical fixture
+hashes against the running local Qdrant service.
+
+Founder-supplied terminal output:
+
+```text
+PASS fixture SHA-256: points and queries
+PASS Qdrant readyz
+PASS collection: green, 8D Cosine, 12 points
+PASS 12/12 point IDs, payloads and normalized stored vectors
+PASS all_operations: ['doc-001', 'doc-002', 'doc-003', 'doc-010']
+PASS public_security: ['doc-004', 'doc-006']
+PASS recent_public_analytics: ['doc-009']
+PASS empty_filter: []
+SUMMARY: 4/4 query PASS; 12/12 stored points PASS; READ-ONLY
+```
+
+**Result: repeatable acceptance checker PASS on the real local instance.** This
+is a second, script-based Founder-observed run, not an independent hosted CI
+run and not a claim of Vertex AI compatibility or production readiness.
+
 ## Scope and limitations
 
 - This validates **the synthetic fixture's ingestion and filter membership on one local Qdrant v1.20.2 instance**.
