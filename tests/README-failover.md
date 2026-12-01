@@ -1,4 +1,4 @@
-# VCD-2105 — three-peer Qdrant failover experiment (NOT YET PASSED)
+# VCD-2105 — three-peer Qdrant failover experiment (LOCAL PASS, VKE PENDING)
 
 This experiment is separate from the already-verified single-node Docker container
 `vcd2105-qdrant` (`127.0.0.1:6333`) and the saved snapshot. Its purpose is
@@ -74,7 +74,7 @@ attempted.** The error is a collection-creation response/consensus timeout;
 the reason it took longer than the internal deadline is not established.
 
 The reviewed continuation is to keep the existing three containers and both
-empty collections, and explicitly seed only the independently verified
+collections as they were at that checkpoint, and explicitly seed only the independently verified
 `vcd2105_failover_v2`. This avoids another CREATE and preserves the evidence:
 
 ```bash
@@ -97,6 +97,29 @@ until after 12/12 data and 4/4 query baseline acceptance. If any check
 fails, stop and inspect the output without deleting volumes. Only mark
 LOCAL PASS after real baseline, q2-stop, degraded and recovered phases all
 pass. The original `:6333` Qdrant and its saved snapshot are independent.
+
+**Final local run, 2026-12-01: PASS.** The founder ran the exact pinned recovery
+command on WSL at commit `388556cbc2d23d7222001e387581e9804a7ae850`:
+
+- Offline unit tests: **19/19 PASS**.
+- Guarded `seed-existing`: verified the committed v2 collection was green and
+  empty with three shards and two Active replicas per shard, then uploaded
+  exactly 12 pinned synthetic points. All **three** peer endpoints passed
+  **12/12 vectors and 4/4 filtered queries**.
+- Three-node baseline: **PASS** on all three endpoints.
+- Real q2 container stop: confirmed port `6344` unreachable; surviving q1
+  (`6343`) and q3 (`6345`) each passed **12/12 + 4/4** in degraded mode.
+- Real q2 container restart with its preserved volume: **PASS**; recovered
+  validation on all three endpoints passed **12/12 + 4/4**. The checker
+  verified at least two live Active replicas per shard again.
+- End marker: `SUMMARY: LOCAL THREE-NODE FAILOVER PASS; no cloud resources used.`
+
+This constitutes **local container/process failure and recovery evidence only**.
+It does not validate Vultr/VKE deployment, physical host/AZ failure,
+permanent-node replacement, load-balancer routing, latency/SLOs or security
+controls for a remotely exposed cluster. See
+[`evidence/local-failover-20261201.md`](evidence/local-failover-20261201.md)
+for the concise accepted console evidence.
 
 ## After the run
 
@@ -146,8 +169,9 @@ remain unimplemented/not verified here.
 ## Acceptance and evidence classification
 
 - **Offline checks:** unit tests and code/Compose validation only.
-- **LOCAL PASS:** three real local peers and 2 replicas of each of 3 shards, data correctness,
-  q2 confirmed stopped, q1/q3 still answer, q2 recovers with 12/12 and 4/4.
+- **LOCAL PASS (2026-12-01):** three real local peers and two replicas of each
+  of three shards; q2 confirmed stopped, q1/q3 continued answering, q2 recovered
+  with 12/12 and 4/4 on all three nodes.
 - **VKE PASS:** separate later run of the same checks against actual Vultr
   Kubernetes peers, including network/security prerequisites. Local PASS
   cannot be relabelled as VKE PASS.
