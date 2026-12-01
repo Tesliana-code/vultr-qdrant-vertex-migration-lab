@@ -1,0 +1,9 @@
+{
+  "fixture_version": "1.0",
+  "synthetic": true,
+  "vector_dimensions": 8,
+  "metric": "COSINE",
+  "point_count": 12,
+  "source_sha256": "dc8534a30dda5f5b0d1a0a0176bdb4b44fe67ed45bbed40a21e09bd6792a6b50",
+  "notes": "This is an input-equivalence fixture, NOT an export from a live Vertex AI index."
+}
