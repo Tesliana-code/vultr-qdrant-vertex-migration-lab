@@ -4,8 +4,10 @@
 Requires only Python 3 stdlib plus the pinned synthetic-v1 fixtures. Does not
 control containers, nodes, load balancers, credentials or cloud resources.
 
-Phases: setup (writes ONLY a new collection), baseline, degraded, recovered.
-All other phases are read-only. For local Docker, use run_qdrant_failover.sh.
+Phases: setup (creates and seeds a new collection), seed-existing (seeds an
+independently verified empty collection after a committed CREATE timeout),
+baseline, degraded, recovered. All other phases are read-only.
+For local Docker, use run_qdrant_failover.sh.
 """
 
 import argparse
@@ -186,6 +188,82 @@ def wait_for(stage, timeout, predicate):
     raise CheckFailed(f"Timed out waiting for {stage}: {error}")
 
 
+def wait_stable_peers(bases, timeout):
+    stable_checks = 0
+
+    def check():
+        nonlocal stable_checks
+        try:
+            infos = [cluster_info(base) for base in bases]
+            members = [{int(peer) for peer in info["peers"]} for info in infos]
+            require(all(ids == members[0] for ids in members),
+                    "Peers disagree on membership")
+            raft = [info["raft_info"] for info in infos]
+            leaders = {int(item["leader"]) for item in raft}
+            require(len(leaders) == 1 and next(iter(leaders)) in members[0],
+                    "Raft leader not consistent across peers")
+            require(all(item["pending_operations"] == 0 for item in raft),
+                    "Raft still has pending operations")
+            for base in bases:
+                require("ready" in request(base, "/readyz").lower(),
+                        f"Peer not yet ready: {base}")
+        except (CheckFailed, KeyError, ValueError, urllib.error.URLError,
+                TimeoutError, OSError):
+            stable_checks = 0
+            raise
+        stable_checks += 1
+        require(stable_checks >= 3,
+                f"Waiting for stable consensus checks ({stable_checks}/3)")
+
+    wait_for("stable three-peer Raft consensus", timeout, check)
+
+
+def wait_replicas(bases, timeout):
+    def check():
+        ids = {int(cluster_info(base)["peer_id"]) for base in bases}
+        require(len(ids) == 3, "Expected three distinct live peers")
+        for base in bases:
+            replicated(base, minimum=2, live_peer_ids=ids)
+
+    wait_for("2 active replicas per shard", timeout, check)
+
+
+def verify_empty_collection(bases):
+    """Read-only safety gate before seeding an existing committed collection."""
+    for base in bases:
+        path = f"/collections/{COLLECTION}"
+        info = request(base, path)["result"]
+        params = info["config"]["params"]
+        require(info["status"] == "green", f"Collection not green on {base}")
+        require(params["vectors"] == {"size": 8, "distance": "Cosine"} and
+                params["shard_number"] == 3 and
+                params["replication_factor"] == 2 and
+                params["write_consistency_factor"] == 2,
+                f"Existing collection config mismatch on {base}; refusing writes")
+        require(info["points_count"] == 0 and info.get("indexed_vectors_count", 0) == 0,
+                f"Existing collection not empty on {base}; refusing writes")
+        scroll = request(base, path + "/points/scroll", method="POST",
+                         body={"limit": 1, "with_payload": False,
+                               "with_vector": False})["result"]
+        require(scroll["points"] == [] and scroll.get("next_page_offset") is None,
+                f"Existing collection contains points on {base}; refusing writes")
+
+
+def upload_points(base, points):
+    try:
+        reply = request(base, f"/collections/{COLLECTION}/points?wait=true",
+                        method="PUT", body={"points": points}, timeout=60)
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        detail = exc.read().decode("utf-8", "replace")[:500] if isinstance(
+            exc, urllib.error.HTTPError) else str(exc)
+        raise CheckFailed("Point UPSERT outcome is UNKNOWN; do not retry "
+                          f"without verifying collection contents. Detail: {detail}") from exc
+    require(reply.get("status") == "ok" and
+            reply.get("result", {}).get("status") == "completed",
+            "Upsert was not confirmed; inspect collection contents before retry")
+    print("PASS 12 fixture points uploaded")
+
+
 def run(args):
     require(re.fullmatch(r"[a-z][a-z0-9_-]{1,60}", args.collection) is not None,
             "Invalid collection name")
@@ -209,32 +287,10 @@ def run(args):
         else:
             raise CheckFailed("Failed endpoint remains reachable; no failure was observed")
 
+    if args.phase in ("setup", "seed-existing"):
+        wait_stable_peers(bases, args.timeout)
+
     if args.phase == "setup":
-        stable_checks = 0
-        def wait_peers():
-            nonlocal stable_checks
-            try:
-                infos = [cluster_info(base) for base in bases]
-                members = [{int(peer) for peer in info["peers"]} for info in infos]
-                require(all(ids == members[0] for ids in members),
-                        "Peers disagree on membership")
-                raft = [info["raft_info"] for info in infos]
-                leaders = {int(item["leader"]) for item in raft}
-                require(len(leaders) == 1 and next(iter(leaders)) in members[0],
-                        "Raft leader not consistent across peers")
-                require(all(item["pending_operations"] == 0 for item in raft),
-                        "Raft still has pending operations")
-                for base in bases:
-                    require("ready" in request(base, "/readyz").lower(),
-                            f"Peer not yet ready: {base}")
-            except (CheckFailed, KeyError, ValueError, urllib.error.URLError,
-                    TimeoutError, OSError):
-                stable_checks = 0
-                raise
-            stable_checks += 1
-            require(stable_checks >= 3,
-                    f"Waiting for stable consensus checks ({stable_checks}/3)")
-        wait_for("stable three-peer Raft consensus", args.timeout, wait_peers)
         for base in bases:
             exists = request(base, f"/collections/{COLLECTION}/exists")["result"]["exists"]
             require(exists is False, "Collection already exists; refusing to change existing data")
@@ -245,23 +301,30 @@ def run(args):
             reply = request(bases[0], f"/collections/{COLLECTION}",
                             method="PUT", body=settings, timeout=90)
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            detail = exc.read().decode("utf-8", "replace")[:500] if isinstance(
+                exc, urllib.error.HTTPError) else str(exc)
             raise CheckFailed("Collection CREATE outcome is UNKNOWN; Qdrant may commit "
                               "after a client timeout. Inspect all three peers; do not "
-                              f"retry or delete automatically. Detail: {exc}") from exc
+                              f"retry or delete automatically. Detail: {detail}") from exc
         require(reply.get("status") == "ok" and reply.get("result") is True,
                 "Collection creation was not confirmed")
         print("PASS isolated replicated collection created (3 shards, 2 replicas each)")
-        def ready_replicas():
-            ids = {int(cluster_info(base)["peer_id"]) for base in bases}
-            for base in bases:
-                replicated(base, minimum=2, live_peer_ids=ids)
-        wait_for("2 active replicas per shard", args.timeout, ready_replicas)
-        reply = request(bases[0], f"/collections/{COLLECTION}/points?wait=true",
-                        method="PUT", body={"points": points}, timeout=60)
-        require(reply.get("status") == "ok" and
-                reply.get("result", {}).get("status") == "completed",
-                "Upsert not confirmed")
-        print("PASS 12 fixture points uploaded")
+        wait_replicas(bases, args.timeout)
+        upload_points(bases[0], points)
+
+    if args.phase == "seed-existing":
+        require(COLLECTION != "vcd2105_failover_v1",
+                "Refusing to seed the preserved first-attempt collection")
+        for base in bases:
+            exists = request(base, f"/collections/{COLLECTION}/exists")["result"]["exists"]
+            require(exists is True,
+                    f"Committed collection absent on {base}; refusing recovery write")
+        verify_empty_collection(bases)
+        wait_replicas(bases, args.timeout)
+        # Check emptiness AGAIN immediately before the sole write.
+        verify_empty_collection(bases)
+        print("PASS committed-create recovery: green, empty, 3 shards x 2 Active replicas")
+        upload_points(bases[0], points)
 
     def verify():
         infos = [cluster_info(base) for base in active_bases]
@@ -283,7 +346,7 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--phase", required=True,
-                        choices=("setup", "baseline", "degraded", "recovered"))
+                        choices=("setup", "seed-existing", "baseline", "degraded", "recovered"))
     parser.add_argument("--endpoints", default=",".join(DEFAULT_ENDPOINTS))
     parser.add_argument("--failed-endpoint", default=DEFAULT_ENDPOINTS[1])
     parser.add_argument("--collection", default=COLLECTION)
