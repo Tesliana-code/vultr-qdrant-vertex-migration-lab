@@ -1,0 +1,46 @@
+# VCD-2105 disposable, LOCAL three-peer Qdrant experiment.
+# Only REST ports are published, and only to loopback. Peer port 6335 stays private.
+# Keep the existing vcd2105-qdrant container and its volumes untouched.
+name: vcd2105-failover
+
+x-qdrant-image: &qdrant-image qdrant/qdrant:v1.20.2@sha256:d277592721d2e3b73f9b797b53cf05e6a5bb2134f6d13fdbda4ca51782afbcac
+x-qdrant-env: &qdrant-env
+  QDRANT__CLUSTER__ENABLED: "true"
+
+services:
+  q1:
+    image: *qdrant-image
+    environment: *qdrant-env
+    command: ["./qdrant", "--uri", "http://q1:6335"]
+    ports:
+      - "127.0.0.1:6343:6333"
+    volumes:
+      - node1-data:/qdrant/storage
+    restart: "no"
+
+  q2:
+    image: *qdrant-image
+    environment: *qdrant-env
+    command: ["./qdrant", "--bootstrap", "http://q1:6335", "--uri", "http://q2:6335"]
+    depends_on: [q1]
+    ports:
+      - "127.0.0.1:6344:6333"
+    volumes:
+      - node2-data:/qdrant/storage
+    restart: "no"
+
+  q3:
+    image: *qdrant-image
+    environment: *qdrant-env
+    command: ["./qdrant", "--bootstrap", "http://q1:6335", "--uri", "http://q3:6335"]
+    depends_on: [q1]
+    ports:
+      - "127.0.0.1:6345:6333"
+    volumes:
+      - node3-data:/qdrant/storage
+    restart: "no"
+
+volumes:
+  node1-data:
+  node2-data:
+  node3-data:
