@@ -31,6 +31,29 @@ Generated files (all in `datasets/synthetic-v1/`):
 - `queries.json`: four filter membership checks, including an empty result.
 - `manifest.json`: generation version and source SHA-256.
 
+## Repeatable local Qdrant acceptance (read-only)
+
+Once Qdrant v1.20.2 is running on `127.0.0.1:6333` and the 12 canonical
+points have been loaded into `vcd2105_synthetic_v1`, run from the repository
+root:
+
+```bash
+python3 scripts/test_qdrant_local.py
+```
+
+The standard-library-only checker verifies the pinned SHA-256 of both fixture
+files, Qdrant readiness, 8D/Cosine collection configuration, all 12 stored
+IDs/payloads/normalized vectors, and all four real Query API filter cases.
+It is **read-only**: it does not create, update or delete Qdrant data. It
+accepts only loopback HTTP endpoints and stops on the first mismatch.
+Expected final line: `SUMMARY: 4/4 query PASS; 12/12 stored points PASS; READ-ONLY`.
+
+If this repository is not cloned locally, use the script's documented
+`--github-fixtures` mode with an authenticated GitHub CLI. See the dated
+[local acceptance evidence](../../tests/evidence/2026-12-01-local-qdrant-fixture.md)
+for the Founder-observed 2026-12-01 run; that prior run used equivalent inline
+commands, not this later-added checker.
+
 ## Real service acceptance criteria (not yet executed)
 
 1. Pin the actual Google and Qdrant service versions and similarity metric.
