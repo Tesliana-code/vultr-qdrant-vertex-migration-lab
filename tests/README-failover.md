@@ -64,20 +64,36 @@ read-only collection audit found **all three peers green, three Active
 replicas, zero points and zero transfers**. Thus the first attempt did not
 upload any vectors and there is no reason to destroy its evidence.
 
-The reviewed restart path is to keep all three containers and the original
-empty `vcd2105_failover_v1` collection, then create a **new** collection with
-the corrected three-shard layout:
+**Second local run:** `vcd2105_failover_v2` creation returned HTTP 500 after
+Qdrant's internal ten-second consensus deadline. Its response was NOT evidence
+that the collection failed to commit. The following read-only audit confirmed
+on q1/q2/q3: collection green, exactly three logical shards, exactly two Active
+replicas for each shard on distinct peers, zero transfers, zero points, Raft
+term 8 / commit 26 / pending operations 0, common leader. **No upsert was
+attempted.** The error is a collection-creation response/consensus timeout;
+the reason it took longer than the internal deadline is not established.
+
+The reviewed continuation is to keep the existing three containers and both
+empty collections, and explicitly seed only the independently verified
+`vcd2105_failover_v2`. This avoids another CREATE and preserves the evidence:
 
 ```bash
 git pull --ff-only
 python3 -m unittest discover -s tests -p 'test_qdrant_failover_offline.py' -v
-bash scripts/run_qdrant_failover.sh --reuse-existing --collection vcd2105_failover_v2
+bash scripts/run_qdrant_failover.sh --reuse-existing --collection vcd2105_failover_v2 --resume-committed-create
 ```
 
 `--reuse-existing` refuses any project without exactly three running
-q1/q2/q3 services or where a peer's readiness check fails. The checker
-requires a fresh collection name absent on all peers, and waits for stable
-Raft consensus; it never modifies the old `v1` collection. If any check
+q1/q2/q3 services or where a peer's readiness check fails. Its default path
+requires a fresh collection name. `--resume-committed-create` uses the
+**separate, explicit `seed-existing` mode**, which refuses the preserved v1
+collection, requires v2 to exist on all peers, checks stable Raft consensus,
+exact expected collection configuration, green state, all three shards with
+two Active replicas each, zero transfers, zero points on all peers, and an
+empty scroll read. It rechecks emptiness immediately before performing the
+sole upsert of the pinned 12 synthetic points. It refuses to write if any
+condition changes. It never calls CREATE, DELETE or a container restart
+until after 12/12 data and 4/4 query baseline acceptance. If any check
 fails, stop and inspect the output without deleting volumes. Only mark
 LOCAL PASS after real baseline, q2-stop, degraded and recovered phases all
 pass. The original `:6333` Qdrant and its saved snapshot are independent.
@@ -115,9 +131,11 @@ python3 scripts/test_qdrant_failover.py --phase degraded
 python3 scripts/test_qdrant_failover.py --phase recovered
 ```
 
-The `setup` phase is the **only mutating phase**. It refuses to create its
-collection unless the target name is absent on all three peers. Do not run
-`setup` against a production collection. `baseline`, `degraded` and
+The `setup` phase creates and seeds an **absent** collection; the optional
+`seed-existing` phase performs a guarded, one-time upsert into an independently
+verified green, empty collection after a committed CREATE timeout. These are
+the **only mutating checker phases**. Do not run either against a production
+collection. `baseline`, `degraded` and
 `recovered` are read-only. For non-loopback endpoints the script requires
 HTTPS and can read `QDRANT_API_KEY` from the process environment if an API key
 is configured. TLS certificates are verified by Python's default trust store.
