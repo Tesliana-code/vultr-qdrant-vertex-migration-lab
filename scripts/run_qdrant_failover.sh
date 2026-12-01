@@ -10,15 +10,24 @@ PROJECT=vcd2105-failover
 COMPOSE_CMD=(docker compose -p "$PROJECT" -f "$COMPOSE")
 STOPPED_Q2=0
 REUSE=0
+RESUME_COMMITTED_CREATE=0
 COLLECTION=vcd2105_failover_v1
 
 # A failed create can eventually commit even after the client times out.
 # The explicit reuse mode starts a DIFFERENT collection on the preserved peers;
 # it does not reset/delete the old collection, container or volume.
 if [ "$#" -ne 0 ]; then
-  if [ "$#" -ne 3 ] || [ "$1" != --reuse-existing ] || [ "$2" != --collection ]; then
-    echo 'Usage: run_qdrant_failover.sh [--reuse-existing --collection NEW_COLLECTION]' >&2
+  if { [ "$#" -ne 3 ] && [ "$#" -ne 4 ]; } || \
+     [ "$1" != --reuse-existing ] || [ "$2" != --collection ]; then
+    echo 'Usage: run_qdrant_failover.sh [--reuse-existing --collection NEW_COLLECTION [--resume-committed-create]]' >&2
     exit 2
+  fi
+  if [ "$#" -eq 4 ]; then
+    if [ "$4" != --resume-committed-create ]; then
+      echo 'STOP: unsupported fourth argument.' >&2
+      exit 2
+    fi
+    RESUME_COMMITTED_CREATE=1
   fi
   REUSE=1
   COLLECTION="$3"
@@ -93,8 +102,13 @@ else
   "${COMPOSE_CMD[@]}" up -d q2 q3
 fi
 
-echo '== 2: create a NEW replicated collection, load 12 points =='
-python3 "$CHECK" --phase setup --collection "$COLLECTION"
+if [ "$RESUME_COMMITTED_CREATE" = 1 ]; then
+  echo '== 2: verify an existing committed-but-empty collection, then seed 12 points =='
+  python3 "$CHECK" --phase seed-existing --collection "$COLLECTION"
+else
+  echo '== 2: create a NEW replicated collection, load 12 points =='
+  python3 "$CHECK" --phase setup --collection "$COLLECTION"
+fi
 
 echo '== 3: three-node baseline validation =='
 python3 "$CHECK" --phase baseline --collection "$COLLECTION"
