@@ -1,0 +1,51 @@
+--- calico-3.32.1.yaml
++++ calico-local.yaml
+@@ -47,7 +47,7 @@
+   # Typha is disabled.
+   typha_service_name: "none"
+   # Configure the backend to use.
+-  calico_backend: "bird"
++  calico_backend: "vxlan"
+ 
+   # Configure the MTU to use for workload interfaces and tunnels.
+   # By default, MTU is auto-detected, and explicitly setting this field should not be required.
+@@ -7602,10 +7602,10 @@
+               value: "autodetect"
+             # Enable IPIP
+             - name: CALICO_IPV4POOL_IPIP
+-              value: "Always"
++              value: "Never"
+             # Enable or Disable VXLAN on the default IP pool.
+             - name: CALICO_IPV4POOL_VXLAN
+-              value: "Never"
++              value: "Always"
+             # Enable or Disable VXLAN on the default IPv6 IP pool.
+             - name: CALICO_IPV6POOL_VXLAN
+               value: "Never"
+@@ -7630,8 +7630,8 @@
+             # The default IPv4 pool to create on startup if none exists. Pod IPs will be
+             # chosen from this range. Changing this value after installation will have
+             # no effect. This should fall within `--cluster-cidr`.
+-            # - name: CALICO_IPV4POOL_CIDR
+-            #   value: "192.168.0.0/16"
++            - name: CALICO_IPV4POOL_CIDR
++              value: "10.244.0.0/16"
+             # Disable file logging so `kubectl logs` works.
+             - name: CALICO_DISABLE_FILE_LOGGING
+               value: "true"
+@@ -7659,7 +7659,6 @@
+               command:
+                 - /bin/calico-node
+                 - -felix-live
+-                - -bird-live
+             periodSeconds: 10
+             initialDelaySeconds: 10
+             failureThreshold: 6
+@@ -7669,7 +7668,6 @@
+               command:
+                 - /bin/calico-node
+                 - -felix-ready
+-                - -bird-ready
+             periodSeconds: 10
+             timeoutSeconds: 10
+           volumeMounts:

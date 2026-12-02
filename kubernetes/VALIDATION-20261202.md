@@ -42,3 +42,50 @@ Static manifest validation is not Kubernetes
 runtime acceptance.
 
 Cloud expenditure: USD 0.00.
+
+## Final local acceptance
+
+- kind 0.32.0 / Kubernetes 1.36.1 / Calico 3.32.1.
+- Three Qdrant pods on distinct workers: PASS.
+- Authenticated HTTPS and Raft membership: PASS.
+- NetworkPolicy enforcement: 12/12 PASS.
+- Consensus timeout recovery: PASS.
+- Baseline: 36/36 vectors, 12/12 filters.
+- Degraded: 24/24 vectors, 8/8 filters.
+- Recovered: 36/36 vectors, 12/12 filters.
+- Original PVC/PV identities preserved: 3/3 PASS.
+
+Evidence: [Local acceptance](evidence/local-acceptance-20261202/ACCEPTANCE.md).
+
+Reproduction configuration:
+- kind-config.yaml
+- values-vke.yaml
+- values-security.yaml
+- values-kind.yaml
+- network-policy.yaml
+- evidence/chart.sha256
+- evidence/calico.sha256
+- run-kind-fixture.py
+
+The adapter requires the existing vcd2105-netprobe
+pod with read-only API key and CA mounts.
+
+Run from the repository root using the isolated
+kind-vcd2105 kubeconfig.
+
+Read-only example for an existing seeded collection:
+
+    python3 kubernetes/run-kind-fixture.py \
+      --phase baseline \
+      --evidence-dir kubernetes/evidence/recheck-local
+
+Setup and seed-existing perform guarded writes.
+Degraded requires an independently interrupted peer.
+
+The reusable adapter is syntax-checked.
+Its original transport was exercised at runtime.
+Independent wire-level peer TLS verification,
+degraded writes, physical worker loss, Vultr VKE
+and live Vertex AI migration remain unverified.
+
+Cloud expenditure: USD 0.00.
