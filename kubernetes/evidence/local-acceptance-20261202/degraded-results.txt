@@ -1,0 +1,5 @@
+PASS pinned synthetic fixture SHA-256
+PASS failed endpoint unreachable: https://qdrant-2.qdrant-headless:6333
+PASS https://qdrant-0.qdrant-headless:6333: 12/12 points + 4/4 filters
+PASS https://qdrant-1.qdrant-headless:6333: 12/12 points + 4/4 filters
+SUMMARY: DEGRADED PASS; verified 2 endpoints; 12/12 vectors + 4/4 filters on each

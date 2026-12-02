@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "pvc_pv_identities_preserved": {
+    "qdrant-storage-qdrant-0": {
+      "uid": "26f332b6-c335-4485-ad31-fcd509783247",
+      "volume": "pvc-26f332b6-c335-4485-ad31-fcd509783247"
+    },
+    "qdrant-storage-qdrant-1": {
+      "uid": "38f1293a-0f10-40d1-b876-258f3d57b238",
+      "volume": "pvc-38f1293a-0f10-40d1-b876-258f3d57b238"
+    },
+    "qdrant-storage-qdrant-2": {
+      "uid": "c3d92f97-8f69-40ce-99d7-a5e8984db414",
+      "volume": "pvc-c3d92f97-8f69-40ce-99d7-a5e8984db414"
+    }
+  },
+  "pod_uids_before": {
+    "qdrant-0": "bf6c5bad-2499-4e4c-a790-c652754df165",
+    "qdrant-1": "a454799b-8fc8-4441-8dc8-9bbf312dd6c2",
+    "qdrant-2": "cb8ac22e-645a-4fe5-8e90-9c43c9ef8ef5"
+  },
+  "pod_uids_after": {
+    "qdrant-0": "bf6c5bad-2499-4e4c-a790-c652754df165",
+    "qdrant-1": "a454799b-8fc8-4441-8dc8-9bbf312dd6c2",
+    "qdrant-2": "1fc6c517-8e5f-464e-ac76-7302b43f82a5"
+  }
+}
