@@ -1,0 +1,13 @@
+PASS: Trusted TLS + valid API key: HTTP 200
+PASS: Missing API key: HTTP 401
+PASS: Invalid API key: HTTP 401
+PASS: Untrusted CA rejected
+PASS: Create collection allowed: HTTP 200
+PASS: Create collection restricted: HTTP 200
+PASS: Admin upsert: HTTP 200
+PASS: Read-only JWT query: HTTP 200
+PASS: Expected vector retrieved
+PASS: Read-only JWT write denied: HTTP 403
+PASS: Cross-collection access denied: HTTP 403
+PASS: Expired JWT rejected: HTTP 403
+PASS: RUNTIME SECURITY ACCEPTANCE

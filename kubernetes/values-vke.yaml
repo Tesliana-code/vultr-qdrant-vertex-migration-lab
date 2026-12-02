@@ -1,0 +1,53 @@
+replicaCount: 3
+
+image:
+  tag: "v1.20.2"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+
+ingress:
+  enabled: false
+
+config:
+  cluster:
+    enabled: true
+  service:
+    jwt_rbac: true
+
+apiKey: false
+
+env:
+  - name: QDRANT__SERVICE__API_KEY
+    valueFrom:
+      secretKeyRef:
+        name: qdrant-credentials
+        key: api-key
+
+persistence:
+  accessModes:
+    - ReadWriteOnce
+  size: 10Gi
+
+podManagementPolicy: Parallel
+
+podDisruptionBudget:
+  enabled: true
+  maxUnavailable: 1
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi
+
+affinity:
+  podAntiAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchLabels:
+            app.kubernetes.io/instance: qdrant
+        topologyKey: kubernetes.io/hostname
