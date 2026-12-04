@@ -31,6 +31,18 @@ python3 scripts/verify_exact_cosine.py
 | Local validation | [test_qdrant_local.py](scripts/test_qdrant_local.py) |
 | Experimental evidence | [Evidence index](kubernetes/evidence/README.md) |
 
+## Vertex AI migration coverage
+
+| Requirement | Status | Evidence and scope |
+| --- | --- | --- |
+| Vertex AI Vector Search input format | Verified for the synthetic fixture | The [JSONL fixture](datasets/synthetic-v1/README.md) covers embeddings, single-value categorical allow restrictions and an integer range. |
+| Vector and identifier conversion | Verified on VKE | All 12 eight-dimensional records were retrieved with deterministic Qdrant UUIDs, original IDs in `payload.source_id` and cosine-normalized vectors. [VKE evidence](kubernetes/evidence/vke-research-20261203/RESEARCH-RESULTS.md) |
+| Metadata filtering | Verified on VKE | Four query scenarios passed, including one expected empty result. [Query reproduction](REPRODUCTION.md#four-filtered-queries) |
+| Replace `findNeighbors` | Documented and REST equivalent verified | With the Qdrant Python client, use `query_points` with the same embedding, result limit and equivalent payload filters, then read the source ID from each point's payload. The equivalent REST case returned `doc-009` on VKE. The Python SDK example was illustrative and was not executed on VKE. |
+| Payload indexing | Documented as optional | Use `keyword` for `category` and `visibility`, and `integer` for `year`. The measured fixture queries ran without payload indexes. [Query reproduction](REPRODUCTION.md#four-filtered-queries) |
+| Recall against an independent exact cosine reference | Verified offline against saved VKE results | Recall@10 was 1.0 for all three nonempty queries. The empty case returned zero hits, and scores matched within an absolute tolerance of 1e-5. [Offline verifier](scripts/verify_exact_cosine.py) |
+| Direct Vertex AI versus Qdrant latency | Not tested | No live Vertex AI index was deployed. The recorded wall times cover Qdrant requests only. |
+
 ## Experimental results
 
 | Experiment | Result |
