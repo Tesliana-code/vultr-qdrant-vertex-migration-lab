@@ -1,0 +1,52 @@
+{
+  "result": {
+    "points": [
+      {
+        "id": "eb988a8e-9af2-5d3c-a02a-234bd71a901a",
+        "version": 1,
+        "score": 1.0,
+        "payload": {
+          "visibility": "public",
+          "source_id": "doc-001",
+          "category": "operations",
+          "year": 2024
+        }
+      },
+      {
+        "id": "b827f091-be98-5db5-b692-7ea38d10f2f3",
+        "version": 1,
+        "score": 0.9938837,
+        "payload": {
+          "source_id": "doc-002",
+          "visibility": "internal",
+          "category": "operations",
+          "year": 2025
+        }
+      },
+      {
+        "id": "cf73eb71-42bb-5a1b-994c-c9141e6a3bb5",
+        "version": 1,
+        "score": 0.9701425,
+        "payload": {
+          "category": "operations",
+          "visibility": "public",
+          "source_id": "doc-003",
+          "year": 2026
+        }
+      },
+      {
+        "id": "722513f9-1a27-5ff7-946c-e26eb301093f",
+        "version": 1,
+        "score": 0.0,
+        "payload": {
+          "category": "operations",
+          "year": 2026,
+          "source_id": "doc-010",
+          "visibility": "public"
+        }
+      }
+    ]
+  },
+  "status": "ok",
+  "time": 0.120966331
+}

@@ -1,0 +1,30 @@
+{
+  "result": {
+    "points": [
+      {
+        "id": "605da8f6-903c-5941-95f1-b4b77d440550",
+        "version": 1,
+        "score": 1.0,
+        "payload": {
+          "visibility": "public",
+          "category": "security",
+          "year": 2024,
+          "source_id": "doc-004"
+        }
+      },
+      {
+        "id": "61c8e485-b8dd-55a6-a50c-a21277be1990",
+        "version": 1,
+        "score": 0.9701425,
+        "payload": {
+          "source_id": "doc-006",
+          "category": "security",
+          "year": 2026,
+          "visibility": "public"
+        }
+      }
+    ]
+  },
+  "status": "ok",
+  "time": 0.002604094
+}

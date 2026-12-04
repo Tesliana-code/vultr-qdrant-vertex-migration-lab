@@ -1,0 +1,234 @@
+{
+  "result": [
+    {
+      "id": "eb988a8e-9af2-5d3c-a02a-234bd71a901a",
+      "payload": {
+        "source_id": "doc-001",
+        "category": "operations",
+        "visibility": "public",
+        "year": 2024
+      },
+      "vector": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "b827f091-be98-5db5-b692-7ea38d10f2f3",
+      "payload": {
+        "source_id": "doc-002",
+        "category": "operations",
+        "visibility": "internal",
+        "year": 2025
+      },
+      "vector": [
+        0.9938837,
+        0.11043153,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "cf73eb71-42bb-5a1b-994c-c9141e6a3bb5",
+      "payload": {
+        "source_id": "doc-003",
+        "category": "operations",
+        "visibility": "public",
+        "year": 2026
+      },
+      "vector": [
+        0.9701425,
+        0.24253562,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "605da8f6-903c-5941-95f1-b4b77d440550",
+      "payload": {
+        "source_id": "doc-004",
+        "category": "security",
+        "visibility": "public",
+        "year": 2024
+      },
+      "vector": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "9b979c43-288b-501b-9e02-bd1042e7ad26",
+      "payload": {
+        "source_id": "doc-005",
+        "category": "security",
+        "visibility": "internal",
+        "year": 2025
+      },
+      "vector": [
+        0.0,
+        0.9938837,
+        0.11043153,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "61c8e485-b8dd-55a6-a50c-a21277be1990",
+      "payload": {
+        "source_id": "doc-006",
+        "category": "security",
+        "visibility": "public",
+        "year": 2026
+      },
+      "vector": [
+        0.0,
+        0.9701425,
+        0.24253562,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "34e096c4-d000-53af-8ced-221760cd97d9",
+      "payload": {
+        "source_id": "doc-007",
+        "category": "analytics",
+        "visibility": "public",
+        "year": 2024
+      },
+      "vector": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "3ed4038a-93db-58c2-bcf1-2bdebd9e1791",
+      "payload": {
+        "source_id": "doc-008",
+        "year": 2025,
+        "category": "analytics",
+        "visibility": "internal"
+      },
+      "vector": [
+        0.0,
+        0.0,
+        0.9938837,
+        0.11043153,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "00408c55-93ee-5ab0-a1b5-670ed0453a54",
+      "payload": {
+        "source_id": "doc-009",
+        "visibility": "public",
+        "category": "analytics",
+        "year": 2026
+      },
+      "vector": [
+        0.0,
+        0.0,
+        0.9701425,
+        0.24253562,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "722513f9-1a27-5ff7-946c-e26eb301093f",
+      "payload": {
+        "source_id": "doc-010",
+        "category": "operations",
+        "visibility": "public",
+        "year": 2026
+      },
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "afd25a86-a434-5984-9e02-b4c0a8a01fee",
+      "payload": {
+        "source_id": "doc-011",
+        "category": "security",
+        "year": 2026,
+        "visibility": "internal"
+      },
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.9938837,
+        0.11043153,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "1359b3df-53af-5b6f-9d44-7e9c7f786f08",
+      "payload": {
+        "year": 2025,
+        "source_id": "doc-012",
+        "category": "analytics",
+        "visibility": "public"
+      },
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.9701425,
+        0.24253562,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "status": "ok",
+  "time": 0.002529611
+}

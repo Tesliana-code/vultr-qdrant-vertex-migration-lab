@@ -1,0 +1,422 @@
+[
+  {
+    "phase": "baseline",
+    "pod": "qdrant-0",
+    "query": "all_operations",
+    "expected": [
+      "doc-001",
+      "doc-002",
+      "doc-003",
+      "doc-010"
+    ],
+    "actual": [
+      "doc-001",
+      "doc-002",
+      "doc-003",
+      "doc-010"
+    ],
+    "server_ms": 3.342184,
+    "status": "PASS",
+    "wall_ms": 228.629
+  },
+  {
+    "phase": "baseline",
+    "pod": "qdrant-0",
+    "query": "public_security",
+    "expected": [
+      "doc-004",
+      "doc-006"
+    ],
+    "actual": [
+      "doc-004",
+      "doc-006"
+    ],
+    "server_ms": 2.247606,
+    "status": "PASS",
+    "wall_ms": 220.836
+  },
+  {
+    "phase": "baseline",
+    "pod": "qdrant-0",
+    "query": "recent_public_analytics",
+    "expected": [
+      "doc-009"
+    ],
+    "actual": [
+      "doc-009"
+    ],
+    "server_ms": 2.453248,
+    "status": "PASS",
+    "wall_ms": 209.12
+  },
+  {
+    "phase": "baseline",
+    "pod": "qdrant-0",
+    "query": "empty_filter",
+    "expected": [],
+    "actual": [],
+    "server_ms": 2.073195,
+    "status": "PASS",
+    "wall_ms": 222.68
+  },
+  {
+    "phase": "baseline",
+    "pod": "qdrant-1",
+    "query": "all_operations",
+    "expected": [
+      "doc-001",
+      "doc-002",
+      "doc-003",
+      "doc-010"
+    ],
+    "actual": [
+      "doc-001",
+      "doc-002",
+      "doc-003",
+      "doc-010"
+    ],
+    "server_ms": 2.7459390000000004,
+    "status": "PASS",
+    "wall_ms": 224.797
+  },
+  {
+    "phase": "baseline",
+    "pod": "qdrant-1",
+    "query": "public_security",
+    "expected": [
+      "doc-004",
+      "doc-006"
+    ],
+    "actual": [
+      "doc-004",
+      "doc-006"
+    ],
+    "server_ms": 2.3267119999999997,
+    "status": "PASS",
+    "wall_ms": 216.633
+  },
+  {
+    "phase": "baseline",
+    "pod": "qdrant-1",
+    "query": "recent_public_analytics",
+    "expected": [
+      "doc-009"
+    ],
+    "actual": [
+      "doc-009"
+    ],
+    "server_ms": 1.9041489999999999,
+    "status": "PASS",
+    "wall_ms": 225.504
+  },
+  {
+    "phase": "baseline",
+    "pod": "qdrant-1",
+    "query": "empty_filter",
+    "expected": [],
+    "actual": [],
+    "server_ms": 2.1644490000000003,
+    "status": "PASS",
+    "wall_ms": 259.813
+  },
+  {
+    "phase": "degraded",
+    "pod": "qdrant-0",
+    "query": "all_operations",
+    "expected": [
+      "doc-001",
+      "doc-002",
+      "doc-003",
+      "doc-010"
+    ],
+    "actual": [
+      "doc-001",
+      "doc-002",
+      "doc-003",
+      "doc-010"
+    ],
+    "server_ms": 2.549894,
+    "status": "PASS",
+    "wall_ms": 225.128
+  },
+  {
+    "phase": "degraded",
+    "pod": "qdrant-0",
+    "query": "public_security",
+    "expected": [
+      "doc-004",
+      "doc-006"
+    ],
+    "actual": [
+      "doc-004",
+      "doc-006"
+    ],
+    "server_ms": 2.510588,
+    "status": "PASS",
+    "wall_ms": 228.465
+  },
+  {
+    "phase": "degraded",
+    "pod": "qdrant-0",
+    "query": "recent_public_analytics",
+    "expected": [
+      "doc-009"
+    ],
+    "actual": [
+      "doc-009"
+    ],
+    "server_ms": 2.0537490000000003,
+    "status": "PASS",
+    "wall_ms": 213.634
+  },
+  {
+    "phase": "degraded",
+    "pod": "qdrant-0",
+    "query": "empty_filter",
+    "expected": [],
+    "actual": [],
+    "server_ms": 2.079854,
+    "status": "PASS",
+    "wall_ms": 221.748
+  },
+  {
+    "phase": "degraded",
+    "pod": "qdrant-1",
+    "query": "all_operations",
+    "expected": [
+      "doc-001",
+      "doc-002",
+      "doc-003",
+      "doc-010"
+    ],
+    "actual": [
+      "doc-001",
+      "doc-002",
+      "doc-003",
+      "doc-010"
+    ],
+    "server_ms": 2.591397,
+    "status": "PASS",
+    "wall_ms": 217.894
+  },
+  {
+    "phase": "degraded",
+    "pod": "qdrant-1",
+    "query": "public_security",
+    "expected": [
+      "doc-004",
+      "doc-006"
+    ],
+    "actual": [
+      "doc-004",
+      "doc-006"
+    ],
+    "server_ms": 2.183709,
+    "status": "PASS",
+    "wall_ms": 219.764
+  },
+  {
+    "phase": "degraded",
+    "pod": "qdrant-1",
+    "query": "recent_public_analytics",
+    "expected": [
+      "doc-009"
+    ],
+    "actual": [
+      "doc-009"
+    ],
+    "server_ms": 2.617706,
+    "status": "PASS",
+    "wall_ms": 220.235
+  },
+  {
+    "phase": "degraded",
+    "pod": "qdrant-1",
+    "query": "empty_filter",
+    "expected": [],
+    "actual": [],
+    "server_ms": 2.682922,
+    "status": "PASS",
+    "wall_ms": 246.285
+  },
+  {
+    "phase": "recovered",
+    "pod": "qdrant-0",
+    "query": "all_operations",
+    "expected": [
+      "doc-001",
+      "doc-002",
+      "doc-003",
+      "doc-010"
+    ],
+    "actual": [
+      "doc-001",
+      "doc-002",
+      "doc-003",
+      "doc-010"
+    ],
+    "server_ms": 3.6805700000000003,
+    "status": "PASS",
+    "wall_ms": 255.907
+  },
+  {
+    "phase": "recovered",
+    "pod": "qdrant-0",
+    "query": "public_security",
+    "expected": [
+      "doc-004",
+      "doc-006"
+    ],
+    "actual": [
+      "doc-004",
+      "doc-006"
+    ],
+    "server_ms": 2.5107660000000003,
+    "status": "PASS",
+    "wall_ms": 272.684
+  },
+  {
+    "phase": "recovered",
+    "pod": "qdrant-0",
+    "query": "recent_public_analytics",
+    "expected": [
+      "doc-009"
+    ],
+    "actual": [
+      "doc-009"
+    ],
+    "server_ms": 4.540449000000001,
+    "status": "PASS",
+    "wall_ms": 234.971
+  },
+  {
+    "phase": "recovered",
+    "pod": "qdrant-0",
+    "query": "empty_filter",
+    "expected": [],
+    "actual": [],
+    "server_ms": 2.4947049999999997,
+    "status": "PASS",
+    "wall_ms": 216.678
+  },
+  {
+    "phase": "recovered",
+    "pod": "qdrant-1",
+    "query": "all_operations",
+    "expected": [
+      "doc-001",
+      "doc-002",
+      "doc-003",
+      "doc-010"
+    ],
+    "actual": [
+      "doc-001",
+      "doc-002",
+      "doc-003",
+      "doc-010"
+    ],
+    "server_ms": 2.9020309999999996,
+    "status": "PASS",
+    "wall_ms": 229.215
+  },
+  {
+    "phase": "recovered",
+    "pod": "qdrant-1",
+    "query": "public_security",
+    "expected": [
+      "doc-004",
+      "doc-006"
+    ],
+    "actual": [
+      "doc-004",
+      "doc-006"
+    ],
+    "server_ms": 2.604094,
+    "status": "PASS",
+    "wall_ms": 217.964
+  },
+  {
+    "phase": "recovered",
+    "pod": "qdrant-1",
+    "query": "recent_public_analytics",
+    "expected": [
+      "doc-009"
+    ],
+    "actual": [
+      "doc-009"
+    ],
+    "server_ms": 2.554678,
+    "status": "PASS",
+    "wall_ms": 220.446
+  },
+  {
+    "phase": "recovered",
+    "pod": "qdrant-1",
+    "query": "empty_filter",
+    "expected": [],
+    "actual": [],
+    "server_ms": 2.416407,
+    "status": "PASS",
+    "wall_ms": 210.698
+  },
+  {
+    "phase": "recovered",
+    "pod": "qdrant-2",
+    "query": "all_operations",
+    "expected": [
+      "doc-001",
+      "doc-002",
+      "doc-003",
+      "doc-010"
+    ],
+    "actual": [
+      "doc-001",
+      "doc-002",
+      "doc-003",
+      "doc-010"
+    ],
+    "server_ms": 120.966331,
+    "status": "PASS",
+    "wall_ms": 359.35
+  },
+  {
+    "phase": "recovered",
+    "pod": "qdrant-2",
+    "query": "public_security",
+    "expected": [
+      "doc-004",
+      "doc-006"
+    ],
+    "actual": [
+      "doc-004",
+      "doc-006"
+    ],
+    "server_ms": 2.190031,
+    "status": "PASS",
+    "wall_ms": 235.979
+  },
+  {
+    "phase": "recovered",
+    "pod": "qdrant-2",
+    "query": "recent_public_analytics",
+    "expected": [
+      "doc-009"
+    ],
+    "actual": [
+      "doc-009"
+    ],
+    "server_ms": 2.10246,
+    "status": "PASS",
+    "wall_ms": 233.495
+  },
+  {
+    "phase": "recovered",
+    "pod": "qdrant-2",
+    "query": "empty_filter",
+    "expected": [],
+    "actual": [],
+    "server_ms": 2.3046770000000003,
+    "status": "PASS",
+    "wall_ms": 224.546
+  }
+]

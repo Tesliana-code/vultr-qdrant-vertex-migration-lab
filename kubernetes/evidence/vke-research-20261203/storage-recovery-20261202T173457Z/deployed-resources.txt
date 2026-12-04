@@ -1,0 +1,13 @@
+NAME           READY   STATUS    RESTARTS   AGE   IP               NODE                             NOMINATED NODE   READINESS GATES
+pod/qdrant-0   1/1     Running   0          41s   10.244.205.70    qdrant-workers-v2-4c9b4712587f   <none>           <none>
+pod/qdrant-1   1/1     Running   0          41s   10.244.23.5      qdrant-workers-v2-8084c86b17b0   <none>           <none>
+pod/qdrant-2   1/1     Running   0          41s   10.244.249.195   qdrant-workers-v2-e44bf8e1456f   <none>           <none>
+
+NAME                                            STATUS   VOLUME                 CAPACITY   ACCESS MODES   STORAGECLASS              VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/qdrant-storage-qdrant-0   Bound    pvc-aa20f15cebe94497   40Gi       RWO            vultr-block-storage-hdd   <unset>                 41s   Filesystem
+persistentvolumeclaim/qdrant-storage-qdrant-1   Bound    pvc-d839789c3197469f   40Gi       RWO            vultr-block-storage-hdd   <unset>                 41s   Filesystem
+persistentvolumeclaim/qdrant-storage-qdrant-2   Bound    pvc-b91981fcf4d84d26   40Gi       RWO            vultr-block-storage-hdd   <unset>                 41s   Filesystem
+
+NAME                      TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)                      AGE   SELECTOR
+service/qdrant            ClusterIP   10.108.153.213   <none>        6333/TCP,6334/TCP,6335/TCP   41s   app.kubernetes.io/instance=qdrant,app.kubernetes.io/name=qdrant,app=qdrant
+service/qdrant-headless   ClusterIP   None             <none>        6333/TCP,6334/TCP,6335/TCP   41s   app.kubernetes.io/instance=qdrant,app.kubernetes.io/name=qdrant,app=qdrant

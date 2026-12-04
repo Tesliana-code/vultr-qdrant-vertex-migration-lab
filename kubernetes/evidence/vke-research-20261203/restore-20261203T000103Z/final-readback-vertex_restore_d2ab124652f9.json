@@ -1,0 +1,137 @@
+{
+  "collection": "vertex_restore_d2ab124652f9",
+  "queries": [
+    {
+      "name": "all_operations",
+      "actual": [
+        "doc-002",
+        "doc-003",
+        "doc-010"
+      ],
+      "expected": [
+        "doc-001",
+        "doc-002",
+        "doc-003",
+        "doc-010"
+      ],
+      "pass": false
+    },
+    {
+      "name": "public_security",
+      "actual": [
+        "doc-004"
+      ],
+      "expected": [
+        "doc-004",
+        "doc-006"
+      ],
+      "pass": false
+    },
+    {
+      "name": "recent_public_analytics",
+      "actual": [
+        "doc-009"
+      ],
+      "expected": [
+        "doc-009"
+      ],
+      "pass": true
+    },
+    {
+      "name": "empty_filter",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    }
+  ],
+  "topology": {
+    "peer_id": 8872148042409462,
+    "shard_count": 6,
+    "local_shards": [
+      {
+        "shard_id": 0,
+        "points_count": 2,
+        "state": "Active"
+      },
+      {
+        "shard_id": 1,
+        "points_count": 1,
+        "state": "Partial"
+      },
+      {
+        "shard_id": 2,
+        "points_count": 0,
+        "state": "Dead"
+      },
+      {
+        "shard_id": 3,
+        "points_count": 3,
+        "state": "Dead"
+      },
+      {
+        "shard_id": 4,
+        "points_count": 2,
+        "state": "Dead"
+      }
+    ],
+    "remote_shards": [
+      {
+        "shard_id": 0,
+        "peer_id": 3607095608391327,
+        "state": "ManualRecovery"
+      },
+      {
+        "shard_id": 1,
+        "peer_id": 7449245371708253,
+        "state": "Active"
+      },
+      {
+        "shard_id": 2,
+        "peer_id": 7449245371708253,
+        "state": "Active"
+      },
+      {
+        "shard_id": 2,
+        "peer_id": 3607095608391327,
+        "state": "ManualRecovery"
+      },
+      {
+        "shard_id": 3,
+        "peer_id": 7449245371708253,
+        "state": "Active"
+      },
+      {
+        "shard_id": 3,
+        "peer_id": 3607095608391327,
+        "state": "ManualRecovery"
+      },
+      {
+        "shard_id": 4,
+        "peer_id": 7449245371708253,
+        "state": "Active"
+      },
+      {
+        "shard_id": 5,
+        "peer_id": 3607095608391327,
+        "state": "ManualRecovery"
+      },
+      {
+        "shard_id": 5,
+        "peer_id": 7449245371708253,
+        "state": "Active"
+      }
+    ],
+    "shard_transfers": [
+      {
+        "shard_id": 1,
+        "from": 7449245371708253,
+        "to": 8872148042409462,
+        "sync": true,
+        "method": "wal_delta"
+      }
+    ]
+  },
+  "active_replicas": 6,
+  "transfers": 1,
+  "exact_count": 9
+}

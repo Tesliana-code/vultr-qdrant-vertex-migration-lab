@@ -1,0 +1,9 @@
+NAME           READY   STATUS    RESTARTS   AGE   IP       NODE     NOMINATED NODE   READINESS GATES
+pod/qdrant-0   0/1     Pending   0          15m   <none>   <none>   <none>           <none>
+pod/qdrant-1   0/1     Pending   0          15m   <none>   <none>   <none>           <none>
+pod/qdrant-2   0/1     Pending   0          15m   <none>   <none>   <none>           <none>
+
+NAME                                            STATUS    VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS          VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/qdrant-storage-qdrant-0   Pending                                      vultr-block-storage   <unset>                 15m   Filesystem
+persistentvolumeclaim/qdrant-storage-qdrant-1   Pending                                      vultr-block-storage   <unset>                 15m   Filesystem
+persistentvolumeclaim/qdrant-storage-qdrant-2   Pending                                      vultr-block-storage   <unset>                 15m   Filesystem

@@ -1,0 +1,17 @@
+{
+  "qdrant-storage-qdrant-0": [
+    "aa20f15c-ebe9-4497-bf0f-6417dc973137",
+    "pvc-aa20f15cebe94497",
+    "Bound"
+  ],
+  "qdrant-storage-qdrant-1": [
+    "d839789c-3197-469f-9f49-7c34993f6a55",
+    "pvc-d839789c3197469f",
+    "Bound"
+  ],
+  "qdrant-storage-qdrant-2": [
+    "b91981fc-f4d8-4d26-9799-afe91550bcdb",
+    "pvc-b91981fcf4d84d26",
+    "Bound"
+  ]
+}
