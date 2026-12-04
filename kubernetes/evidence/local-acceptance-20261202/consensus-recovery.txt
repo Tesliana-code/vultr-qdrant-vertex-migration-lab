@@ -1,0 +1,56 @@
+=== COLLECTION AND RAFT STATE ===
+
+=== qdrant-0: collection existence ===
+{"result":{"exists":true},"status":"ok","time":4.8e-6}
+HTTP_STATUS=200
+=== qdrant-0: collection details ===
+{"result":{"status":"green","optimizer_status":"ok","indexed_vectors_count":0,"points_count":0,"segments_count":6,"config":{"params":{"vectors":{"size":8,"distance":"Cosine"},"shard_number":3,"replication_factor":2,"write_consistency_factor":2,"on_disk_payload":true},"hnsw_config":{"m":16,"ef_construct":100,"full_scan_threshold":10000,"max_indexing_threads":0,"on_disk":false},"optimizer_config":{"deleted_threshold":0.2,"vacuum_min_vector_number":1000,"default_segment_number":0,"max_segment_size":null,"memmap_threshold":null,"indexing_threshold":10000,"flush_interval_sec":5,"max_optimization_threads":null,"prevent_unoptimized":null},"wal_config":{"wal_capacity_mb":32,"wal_segments_ahead":0,"wal_retain_closed":1},"quantization_config":null},"payload_schema":{},"update_queue":{"length":0},"created_at":"2026-12-02T12:25:43.472Z"},"status":"ok","time":0.0086831}
+HTTP_STATUS=200
+=== qdrant-0: shard topology ===
+{"result":{"peer_id":2850054916933274,"shard_count":3,"local_shards":[{"shard_id":1,"points_count":0,"state":"Active"},{"shard_id":2,"points_count":0,"state":"Active"}],"remote_shards":[{"shard_id":0,"peer_id":2509737047353224,"state":"Active"},{"shard_id":0,"peer_id":6477494971517038,"state":"Active"},{"shard_id":1,"peer_id":6477494971517038,"state":"Active"},{"shard_id":2,"peer_id":2509737047353224,"state":"Active"}],"shard_transfers":[]},"status":"ok","time":0.0010312}
+HTTP_STATUS=200
+=== qdrant-0: Raft ===
+{"result":{"status":"enabled","peer_id":2850054916933274,"peers":{"2509737047353224":{"uri":"https://qdrant-2.qdrant-headless:6335/"},"6477494971517038":{"uri":"https://qdrant-1.qdrant-headless:6335/"},"2850054916933274":{"uri":"https://qdrant-0.qdrant-headless:6335/"}},"raft_info":{"term":5,"commit":19,"pending_operations":0,"leader":2850054916933274,"role":"Leader","is_voter":true},"consensus_thread_status":{"consensus_thread_status":"working","last_update":"2026-12-02T12:27:00.682201734Z"},"message_send_failures":{}},"status":"ok","time":8.3e-6}
+HTTP_STATUS=200
+
+=== qdrant-1: collection existence ===
+{"result":{"exists":true},"status":"ok","time":5.5e-6}
+HTTP_STATUS=200
+=== qdrant-1: collection details ===
+{"result":{"status":"green","optimizer_status":"ok","indexed_vectors_count":0,"points_count":0,"segments_count":6,"config":{"params":{"vectors":{"size":8,"distance":"Cosine"},"shard_number":3,"replication_factor":2,"write_consistency_factor":2,"on_disk_payload":true},"hnsw_config":{"m":16,"ef_construct":100,"full_scan_threshold":10000,"max_indexing_threads":0,"on_disk":false},"optimizer_config":{"deleted_threshold":0.2,"vacuum_min_vector_number":1000,"default_segment_number":0,"max_segment_size":null,"memmap_threshold":null,"indexing_threshold":10000,"flush_interval_sec":5,"max_optimization_threads":null,"prevent_unoptimized":null},"wal_config":{"wal_capacity_mb":32,"wal_segments_ahead":0,"wal_retain_closed":1},"quantization_config":null},"payload_schema":{},"update_queue":{"length":0},"created_at":"2026-12-02T12:25:43.472Z"},"status":"ok","time":0.0064824}
+HTTP_STATUS=200
+=== qdrant-1: shard topology ===
+{"result":{"peer_id":6477494971517038,"shard_count":3,"local_shards":[{"shard_id":0,"points_count":0,"state":"Active"},{"shard_id":1,"points_count":0,"state":"Active"}],"remote_shards":[{"shard_id":0,"peer_id":2509737047353224,"state":"Active"},{"shard_id":1,"peer_id":2850054916933274,"state":"Active"},{"shard_id":2,"peer_id":2850054916933274,"state":"Active"},{"shard_id":2,"peer_id":2509737047353224,"state":"Active"}],"shard_transfers":[]},"status":"ok","time":0.0007771}
+HTTP_STATUS=200
+=== qdrant-1: Raft ===
+{"result":{"status":"enabled","peer_id":6477494971517038,"peers":{"2509737047353224":{"uri":"https://qdrant-2.qdrant-headless:6335/"},"2850054916933274":{"uri":"https://qdrant-0.qdrant-headless:6335/"},"6477494971517038":{"uri":"https://qdrant-1.qdrant-headless:6335/"}},"raft_info":{"term":5,"commit":19,"pending_operations":0,"leader":2850054916933274,"role":"Follower","is_voter":true},"consensus_thread_status":{"consensus_thread_status":"working","last_update":"2026-12-02T12:27:01.951757227Z"},"message_send_failures":{}},"status":"ok","time":0.0000104}
+HTTP_STATUS=200
+
+=== qdrant-2: collection existence ===
+{"result":{"exists":true},"status":"ok","time":4.4e-6}
+HTTP_STATUS=200
+=== qdrant-2: collection details ===
+{"result":{"status":"green","optimizer_status":"ok","indexed_vectors_count":0,"points_count":0,"segments_count":6,"config":{"params":{"vectors":{"size":8,"distance":"Cosine"},"shard_number":3,"replication_factor":2,"write_consistency_factor":2,"on_disk_payload":true},"hnsw_config":{"m":16,"ef_construct":100,"full_scan_threshold":10000,"max_indexing_threads":0,"on_disk":false},"optimizer_config":{"deleted_threshold":0.2,"vacuum_min_vector_number":1000,"default_segment_number":0,"max_segment_size":null,"memmap_threshold":null,"indexing_threshold":10000,"flush_interval_sec":5,"max_optimization_threads":null,"prevent_unoptimized":null},"wal_config":{"wal_capacity_mb":32,"wal_segments_ahead":0,"wal_retain_closed":1},"quantization_config":null},"payload_schema":{},"update_queue":{"length":0},"created_at":"2026-12-02T12:25:43.472Z"},"status":"ok","time":0.0062228}
+HTTP_STATUS=200
+=== qdrant-2: shard topology ===
+{"result":{"peer_id":2509737047353224,"shard_count":3,"local_shards":[{"shard_id":0,"points_count":0,"state":"Active"},{"shard_id":2,"points_count":0,"state":"Active"}],"remote_shards":[{"shard_id":0,"peer_id":6477494971517038,"state":"Active"},{"shard_id":1,"peer_id":2850054916933274,"state":"Active"},{"shard_id":1,"peer_id":6477494971517038,"state":"Active"},{"shard_id":2,"peer_id":2850054916933274,"state":"Active"}],"shard_transfers":[]},"status":"ok","time":0.000669}
+HTTP_STATUS=200
+=== qdrant-2: Raft ===
+{"result":{"status":"enabled","peer_id":2509737047353224,"peers":{"2509737047353224":{"uri":"https://qdrant-2.qdrant-headless:6335/"},"2850054916933274":{"uri":"https://qdrant-0.qdrant-headless:6335/"},"6477494971517038":{"uri":"https://qdrant-1.qdrant-headless:6335/"}},"raft_info":{"term":5,"commit":19,"pending_operations":0,"leader":2850054916933274,"role":"Follower","is_voter":true},"consensus_thread_status":{"consensus_thread_status":"working","last_update":"2026-12-02T12:27:02.881069826Z"},"message_send_failures":{}},"status":"ok","time":0.0000104}
+HTTP_STATUS=200
+=== QDRANT ERROR LOGS ===
+--- qdrant-0 ---
+2026-12-02T12:25:53.507017Z ERROR qdrant::actix::helpers: Error processing request: Service internal error: Waiting for consensus operation commit failed. Timeout set at: 10 seconds
+--- qdrant-1 ---
+--- qdrant-2 ---
+=== POD STATUS ===
+NAME               READY   STATUS    RESTARTS   AGE    IP               NODE              NOMINATED NODE   READINESS GATES
+qdrant-0           1/1     Running   0          142m   10.244.211.130   vcd2105-worker2   <none>           <none>
+qdrant-1           1/1     Running   0          142m   10.244.237.2     vcd2105-worker3   <none>           <none>
+qdrant-2           1/1     Running   0          142m   10.244.28.130    vcd2105-worker    <none>           <none>
+vcd2105-netprobe   1/1     Running   0          106m   10.244.28.132    vcd2105-worker    <none>           <none>
+=== PVC STATUS ===
+NAME                      STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+qdrant-storage-qdrant-0   Bound    pvc-26f332b6-c335-4485-ad31-fcd509783247   1Gi        RWO            standard       <unset>                 142m
+qdrant-storage-qdrant-1   Bound    pvc-38f1293a-0f10-40d1-b876-258f3d57b238   1Gi        RWO            standard       <unset>                 142m
+qdrant-storage-qdrant-2   Bound    pvc-c3d92f97-8f69-40ce-99d7-a5e8984db414   1Gi        RWO            standard       <unset>                 142m

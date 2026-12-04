@@ -1,0 +1,64 @@
+2026-12-02T23:46:14.210097Z  INFO actix_web::middleware::logger: 127.0.0.1 "GET /collections HTTP/1.1" 200 59 "-" "-" 0.000120
+2026-12-02T23:46:18.643373Z  INFO actix_web::middleware::logger: 127.0.0.1 "PUT /collections/vertex_migration_v1 HTTP/1.1" 200 47 "-" "-" 4.231124
+2026-12-02T23:46:18.853377Z  INFO actix_web::middleware::logger: 127.0.0.1 "GET /collections/vertex_migration_v1 HTTP/1.1" 200 872 "-" "-" 0.002299
+2026-12-02T23:46:19.060475Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/count HTTP/1.1" 200 55 "-" "-" 0.003256
+2026-12-02T23:46:19.559795Z  INFO actix_web::middleware::logger: 127.0.0.1 "PUT /collections/vertex_migration_v1/points?wait=true HTTP/1.1" 200 83 "-" "-" 0.295130
+2026-12-02T23:46:19.781383Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/count HTTP/1.1" 200 56 "-" "-" 0.002036
+2026-12-02T23:46:20.003661Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points HTTP/1.1" 200 2317 "-" "-" 0.003680
+2026-12-02T23:46:20.251904Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 718 "-" "-" 0.004693
+2026-12-02T23:46:20.562444Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 381 "-" "-" 0.005827
+2026-12-02T23:46:20.868797Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 223 "-" "-" 0.003018
+2026-12-02T23:46:21.097008Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 57 "-" "-" 0.002780
+2026-12-02T23:46:21.312531Z  INFO actix_web::middleware::logger: 127.0.0.1 "GET /collections/vertex_migration_v1/cluster HTTP/1.1" 200 812 "-" "-" 0.000952
+2026-12-02T23:52:16.116718Z  INFO actix_web::middleware::logger: 127.0.0.1 "GET /collections/vertex_migration_v1/cluster HTTP/1.1" 200 812 "-" "-" 0.000549
+2026-12-02T23:52:16.345545Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 718 "-" "-" 0.003945
+2026-12-02T23:52:16.570628Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 382 "-" "-" 0.002576
+2026-12-02T23:52:16.780060Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 223 "-" "-" 0.002833
+2026-12-02T23:52:17.003870Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 57 "-" "-" 0.002389
+2026-12-02T23:52:22.745565Z  WARN storage::content_manager::consensus_manager: Failed to send message to https://qdrant-2.qdrant-headless:6335/ with error: Error in closure supplied to transport channel pool: code: 'The service is currently unavailable', message: "tcp connect error", source: tonic::transport::Error(Transport, ConnectError(ConnectError("tcp connect error", 10.244.249.195:6335, Os { code: 111, kind: ConnectionRefused, message: "Connection refused" })))
+2026-12-02T23:52:26.254713Z  INFO actix_web::middleware::logger: 127.0.0.1 "GET /collections/vertex_migration_v1/cluster HTTP/1.1" 200 812 "-" "-" 0.000782
+2026-12-02T23:52:26.477074Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 718 "-" "-" 0.003579
+2026-12-02T23:52:26.712861Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 382 "-" "-" 0.002997
+2026-12-02T23:52:26.926090Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 223 "-" "-" 0.002360
+2026-12-02T23:52:27.148872Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 57 "-" "-" 0.002369
+2026-12-02T23:52:46.834620Z  INFO actix_web::middleware::logger: 127.0.0.1 "GET /collections/vertex_migration_v1/cluster HTTP/1.1" 200 812 "-" "-" 0.000580
+2026-12-02T23:52:47.092505Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 717 "-" "-" 0.003965
+2026-12-02T23:52:47.366977Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 382 "-" "-" 0.004066
+2026-12-02T23:52:47.603089Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 223 "-" "-" 0.004820
+2026-12-02T23:52:47.820919Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 57 "-" "-" 0.003570
+2026-12-02T23:54:12.092779Z  INFO actix_web::middleware::logger: 127.0.0.1 "GET /collections/vertex_migration_v1/cluster HTTP/1.1" 200 811 "-" "-" 0.000562
+2026-12-02T23:54:12.310114Z  INFO collection::collection::snapshots: Creating collection snapshot vertex_migration_v1-8872148042409462-2026-12-02-23-54-12-0.snapshot into "./snapshots/vertex_migration_v1/vertex_migration_v1-8872148042409462-2026-12-02-23-54-12-0.snapshot"
+2026-12-02T23:54:14.380067Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/snapshots?wait=true HTTP/1.1" 200 252 "-" "-" 2.071607
+2026-12-02T23:54:14.617905Z  INFO actix_web::middleware::logger: 127.0.0.1 "GET /collections/vertex_migration_v1/snapshots/vertex_migration_v1-8872148042409462-2026-12-02-23-54-12-0.snapshot HTTP/1.1" 200 253440 "-" "-" 0.001996
+2026-12-03T00:01:04.636932Z  INFO actix_web::middleware::logger: 127.0.0.1 "GET /collections HTTP/1.1" 200 89 "-" "-" 0.000116
+2026-12-03T00:01:04.869434Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/count HTTP/1.1" 200 56 "-" "-" 0.003797
+2026-12-03T00:01:05.114727Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points HTTP/1.1" 200 2317 "-" "-" 0.003389
+2026-12-03T00:01:05.330848Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 718 "-" "-" 0.002844
+2026-12-03T00:01:05.585820Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 382 "-" "-" 0.002466
+2026-12-03T00:01:05.802619Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 223 "-" "-" 0.002421
+2026-12-03T00:01:06.022622Z  INFO actix_web::middleware::logger: 127.0.0.1 "POST /collections/vertex_migration_v1/points/query HTTP/1.1" 200 57 "-" "-" 0.002717
+2026-12-03T00:01:07.255641Z  INFO actix_web::middleware::logger: 127.0.0.1 "GET /cluster HTTP/1.1" 200 559 "-" "-" 0.000294
+2026-12-03T00:01:08.415614Z  INFO collection::shards::local_shard::snapshot: Restoring shard snapshot /qdrant/./storage/tmp/col-vertex_restore_d2ab124652f9-recovery-Te6j4h/0
+2026-12-03T00:01:08.428982Z  INFO collection::shards::local_shard::snapshot: Restoring shard snapshot /qdrant/./storage/tmp/col-vertex_restore_d2ab124652f9-recovery-Te6j4h/1
+2026-12-03T00:01:08.670893Z  INFO collection::shards::local_shard::snapshot: Restoring shard snapshot /qdrant/./storage/tmp/col-vertex_restore_d2ab124652f9-recovery-Te6j4h/3
+2026-12-03T00:01:08.807314Z  INFO collection::shards::local_shard::snapshot: Restoring shard snapshot /qdrant/./storage/tmp/col-vertex_restore_d2ab124652f9-recovery-Te6j4h/4
+2026-12-03T00:01:09.357629Z  WARN storage::dispatcher: Collection UUID dc622115-bc9c-4012-907c-b40f9f4be1e5 explicitly specified, when proposing create collection vertex_restore_d2ab124652f9 operation, new random UUID will be generated instead
+2026-12-03T00:01:21.136965Z  INFO collection::shards::local_shard: Recovering shard ./storage/collections/vertex_restore_d2ab124652f9/1: 0/1 (0%)
+2026-12-03T00:01:21.310476Z  INFO collection::shards::local_shard: Recovered collection vertex_restore_d2ab124652f9: 1/1 (100%)
+2026-12-03T00:01:21.872791Z  INFO collection::shards::local_shard: Recovering shard ./storage/collections/vertex_restore_d2ab124652f9/4: 0/1 (0%)
+2026-12-03T00:01:22.188829Z  INFO collection::shards::local_shard: Recovered collection vertex_restore_d2ab124652f9: 1/1 (100%)
+2026-12-03T00:01:22.698340Z  INFO collection::shards::local_shard: Recovering shard ./storage/collections/vertex_restore_d2ab124652f9/0: 0/1 (0%)
+2026-12-03T00:01:23.076271Z  INFO collection::shards::local_shard: Recovered collection vertex_restore_d2ab124652f9: 1/1 (100%)
+2026-12-03T00:01:23.492355Z  INFO collection::shards::local_shard: Recovering shard ./storage/collections/vertex_restore_d2ab124652f9/3: 0/1 (0%)
+2026-12-03T00:01:24.185169Z  INFO collection::shards::local_shard: Recovered collection vertex_restore_d2ab124652f9: 1/1 (100%)
+2026-12-03T00:01:24.303862Z  WARN qdrant::consensus: failed to propose entry
+2026-12-03T00:01:24.304320Z  WARN qdrant::consensus: failed to propose entry
+2026-12-03T00:01:24.305579Z  WARN qdrant::consensus: failed to propose entry
+2026-12-03T00:01:30.287794Z  WARN collection::shards::transfer::driver: Failed to do shard diff transfer, falling back to default method Snapshot: Service internal error: Failed to resolve shard diff: Service internal error: Failed to resolve WAL delta on local shard: recovery point has no clocks to resolve delta for
+2026-12-03T00:01:30.587611Z  WARN storage::content_manager::consensus_manager: Failed to apply collection meta operation entry with user error: Bad request: Shard 0 is already involved in transfer 8872148042409462 -> 3607095608391327
+2026-12-03T00:01:30.595675Z  WARN storage::content_manager::consensus_manager: Failed to apply collection meta operation entry with user error: Bad request: Shard 1 is already involved in transfer 8872148042409462 -> 7449245371708253
+2026-12-03T00:01:30.603445Z  WARN storage::content_manager::consensus_manager: Failed to apply collection meta operation entry with user error: Bad request: Shard 0 is already involved in transfer 8872148042409462 -> 3607095608391327
+2026-12-03T00:01:30.614156Z  WARN storage::content_manager::consensus_manager: Failed to apply collection meta operation entry with user error: Bad request: Shard 1 is already involved in transfer 8872148042409462 -> 7449245371708253
+2026-12-03T00:01:30.623975Z  WARN collection::shards::transfer::driver: Failed to do shard diff transfer, falling back to default method Snapshot: Service internal error: Failed to resolve shard diff: Service internal error: Failed to resolve WAL delta on local shard: recovery point has no clocks to resolve delta for
+2026-12-03T00:01:30.668421Z  INFO collection::shards::transfer::transfer_tasks_pool: Transfer of shard vertex_restore_d2ab124652f9:0 -> 3607095608391327 stopped
+2026-12-03T00:01:30.818298Z  INFO collection::shards::transfer::transfer_tasks_pool: Transfer of shard vertex_restore_d2ab124652f9:1 -> 7449245371708253 stopped

@@ -1,0 +1,26 @@
+[
+  {
+    "pod": "qdrant-0",
+    "peer_count": 3,
+    "tls": "PASS",
+    "admin_auth": "PASS",
+    "anonymous_denied": "PASS",
+    "invalid_key_denied": "PASS"
+  },
+  {
+    "pod": "qdrant-1",
+    "peer_count": 3,
+    "tls": "PASS",
+    "admin_auth": "PASS",
+    "anonymous_denied": "PASS",
+    "invalid_key_denied": "PASS"
+  },
+  {
+    "pod": "qdrant-2",
+    "peer_count": 3,
+    "tls": "PASS",
+    "admin_auth": "PASS",
+    "anonymous_denied": "PASS",
+    "invalid_key_denied": "PASS"
+  }
+]

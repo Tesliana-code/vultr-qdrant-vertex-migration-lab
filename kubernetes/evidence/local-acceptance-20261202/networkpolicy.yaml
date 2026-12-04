@@ -1,0 +1,42 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"qdrant-restricted-ingress","namespace":"qdrant"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app.kubernetes.io/instance":"qdrant","app.kubernetes.io/name":"qdrant"}}}],"ports":[{"port":6335,"protocol":"TCP"}]},{"from":[{"podSelector":{"matchLabels":{"qdrant-access":"allowed"}}}],"ports":[{"port":6333,"protocol":"TCP"},{"port":6334,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app.kubernetes.io/instance":"qdrant","app.kubernetes.io/name":"qdrant"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-02T10:04:19Z"
+    generation: 1
+    name: qdrant-restricted-ingress
+    namespace: qdrant
+    resourceVersion: "10061"
+    uid: 349f7bdc-244e-4a19-a4fa-5635a8c7c453
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app.kubernetes.io/instance: qdrant
+            app.kubernetes.io/name: qdrant
+      ports:
+      - port: 6335
+        protocol: TCP
+    - from:
+      - podSelector:
+          matchLabels:
+            qdrant-access: allowed
+      ports:
+      - port: 6333
+        protocol: TCP
+      - port: 6334
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app.kubernetes.io/instance: qdrant
+        app.kubernetes.io/name: qdrant
+    policyTypes:
+    - Ingress
+kind: List
+metadata:
+  resourceVersion: ""

@@ -1,0 +1,332 @@
+[
+  {
+    "pod": "qdrant-0",
+    "endpoint": "/cluster",
+    "http": 200,
+    "response": {
+      "result": {
+        "peer_id": 8872148042409462,
+        "shard_count": 6,
+        "local_shards": [
+          {
+            "shard_id": 0,
+            "points_count": 2,
+            "state": "Active"
+          },
+          {
+            "shard_id": 1,
+            "points_count": 1,
+            "state": "Dead"
+          },
+          {
+            "shard_id": 2,
+            "points_count": 2,
+            "state": "Active"
+          },
+          {
+            "shard_id": 3,
+            "points_count": 3,
+            "state": "Active"
+          },
+          {
+            "shard_id": 4,
+            "points_count": 2,
+            "state": "Active"
+          }
+        ],
+        "remote_shards": [
+          {
+            "shard_id": 0,
+            "peer_id": 3607095608391327,
+            "state": "Active"
+          },
+          {
+            "shard_id": 1,
+            "peer_id": 7449245371708253,
+            "state": "Dead"
+          },
+          {
+            "shard_id": 2,
+            "peer_id": 7449245371708253,
+            "state": "Active"
+          },
+          {
+            "shard_id": 2,
+            "peer_id": 3607095608391327,
+            "state": "Active"
+          },
+          {
+            "shard_id": 3,
+            "peer_id": 3607095608391327,
+            "state": "Active"
+          },
+          {
+            "shard_id": 3,
+            "peer_id": 7449245371708253,
+            "state": "Active"
+          },
+          {
+            "shard_id": 4,
+            "peer_id": 7449245371708253,
+            "state": "Active"
+          },
+          {
+            "shard_id": 5,
+            "peer_id": 3607095608391327,
+            "state": "Active"
+          },
+          {
+            "shard_id": 5,
+            "peer_id": 7449245371708253,
+            "state": "Active"
+          }
+        ],
+        "shard_transfers": []
+      },
+      "status": "ok",
+      "time": 0.000577047
+    }
+  },
+  {
+    "pod": "qdrant-0",
+    "endpoint": "",
+    "http": 500,
+    "response": {
+      "status": {
+        "error": "Service internal error: 0 of 0 read operations failed"
+      },
+      "time": 0.002557668
+    }
+  },
+  {
+    "pod": "qdrant-0",
+    "endpoint": "/points/count",
+    "http": 500,
+    "response": {
+      "status": {
+        "error": "Service internal error: The replica set for shard 1 on peer 8872148042409462 does not have enough active replicas"
+      },
+      "time": 0.002776677
+    }
+  },
+  {
+    "pod": "qdrant-1",
+    "endpoint": "/cluster",
+    "http": 200,
+    "response": {
+      "result": {
+        "peer_id": 7449245371708253,
+        "shard_count": 6,
+        "local_shards": [
+          {
+            "shard_id": 1,
+            "points_count": 1,
+            "state": "Dead"
+          },
+          {
+            "shard_id": 2,
+            "points_count": 2,
+            "state": "Active"
+          },
+          {
+            "shard_id": 3,
+            "points_count": 3,
+            "state": "Active"
+          },
+          {
+            "shard_id": 4,
+            "points_count": 2,
+            "state": "Active"
+          },
+          {
+            "shard_id": 5,
+            "points_count": 2,
+            "state": "Active"
+          }
+        ],
+        "remote_shards": [
+          {
+            "shard_id": 0,
+            "peer_id": 3607095608391327,
+            "state": "Active"
+          },
+          {
+            "shard_id": 0,
+            "peer_id": 8872148042409462,
+            "state": "Active"
+          },
+          {
+            "shard_id": 1,
+            "peer_id": 8872148042409462,
+            "state": "Dead"
+          },
+          {
+            "shard_id": 2,
+            "peer_id": 3607095608391327,
+            "state": "Active"
+          },
+          {
+            "shard_id": 2,
+            "peer_id": 8872148042409462,
+            "state": "Active"
+          },
+          {
+            "shard_id": 3,
+            "peer_id": 3607095608391327,
+            "state": "Active"
+          },
+          {
+            "shard_id": 3,
+            "peer_id": 8872148042409462,
+            "state": "Active"
+          },
+          {
+            "shard_id": 4,
+            "peer_id": 8872148042409462,
+            "state": "Active"
+          },
+          {
+            "shard_id": 5,
+            "peer_id": 3607095608391327,
+            "state": "Active"
+          }
+        ],
+        "shard_transfers": []
+      },
+      "status": "ok",
+      "time": 0.000462778
+    }
+  },
+  {
+    "pod": "qdrant-1",
+    "endpoint": "",
+    "http": 500,
+    "response": {
+      "status": {
+        "error": "Service internal error: 0 of 0 read operations failed"
+      },
+      "time": 0.002883751
+    }
+  },
+  {
+    "pod": "qdrant-1",
+    "endpoint": "/points/count",
+    "http": 500,
+    "response": {
+      "status": {
+        "error": "Service internal error: The replica set for shard 1 on peer 7449245371708253 does not have enough active replicas"
+      },
+      "time": 0.004051169
+    }
+  },
+  {
+    "pod": "qdrant-2",
+    "endpoint": "/cluster",
+    "http": 200,
+    "response": {
+      "result": {
+        "peer_id": 3607095608391327,
+        "shard_count": 6,
+        "local_shards": [
+          {
+            "shard_id": 0,
+            "points_count": 2,
+            "state": "Active"
+          },
+          {
+            "shard_id": 2,
+            "points_count": 2,
+            "state": "Active"
+          },
+          {
+            "shard_id": 3,
+            "points_count": 3,
+            "state": "Active"
+          },
+          {
+            "shard_id": 5,
+            "points_count": 2,
+            "state": "Active"
+          }
+        ],
+        "remote_shards": [
+          {
+            "shard_id": 0,
+            "peer_id": 8872148042409462,
+            "state": "Active"
+          },
+          {
+            "shard_id": 1,
+            "peer_id": 7449245371708253,
+            "state": "Dead"
+          },
+          {
+            "shard_id": 1,
+            "peer_id": 8872148042409462,
+            "state": "Dead"
+          },
+          {
+            "shard_id": 2,
+            "peer_id": 7449245371708253,
+            "state": "Active"
+          },
+          {
+            "shard_id": 2,
+            "peer_id": 8872148042409462,
+            "state": "Active"
+          },
+          {
+            "shard_id": 3,
+            "peer_id": 8872148042409462,
+            "state": "Active"
+          },
+          {
+            "shard_id": 3,
+            "peer_id": 7449245371708253,
+            "state": "Active"
+          },
+          {
+            "shard_id": 4,
+            "peer_id": 8872148042409462,
+            "state": "Active"
+          },
+          {
+            "shard_id": 4,
+            "peer_id": 7449245371708253,
+            "state": "Active"
+          },
+          {
+            "shard_id": 5,
+            "peer_id": 7449245371708253,
+            "state": "Active"
+          }
+        ],
+        "shard_transfers": []
+      },
+      "status": "ok",
+      "time": 0.000338352
+    }
+  },
+  {
+    "pod": "qdrant-2",
+    "endpoint": "",
+    "http": 500,
+    "response": {
+      "status": {
+        "error": "Service internal error: 0 of 0 read operations failed"
+      },
+      "time": 0.002487133
+    }
+  },
+  {
+    "pod": "qdrant-2",
+    "endpoint": "/points/count",
+    "http": 500,
+    "response": {
+      "status": {
+        "error": "Service internal error: The replica set for shard 1 on peer 3607095608391327 does not have enough active replicas"
+      },
+      "time": 0.00253531
+    }
+  }
+]

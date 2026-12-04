@@ -1,0 +1,32 @@
+{
+  "result": {
+    "status": "enabled",
+    "peer_id": 7449245371708253,
+    "peers": {
+      "7449245371708253": {
+        "uri": "https://qdrant-1.qdrant-headless:6335/"
+      },
+      "8872148042409462": {
+        "uri": "https://qdrant-0.qdrant-headless:6335/"
+      },
+      "3607095608391327": {
+        "uri": "https://qdrant-2.qdrant-headless:6335/"
+      }
+    },
+    "raft_info": {
+      "term": 1,
+      "commit": 9,
+      "pending_operations": 0,
+      "leader": 8872148042409462,
+      "role": "Follower",
+      "is_voter": true
+    },
+    "consensus_thread_status": {
+      "consensus_thread_status": "working",
+      "last_update": "2026-12-02T23:41:59.846126725Z"
+    },
+    "message_send_failures": {}
+  },
+  "status": "ok",
+  "time": 1.3475e-05
+}

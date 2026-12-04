@@ -1,0 +1,7 @@
+PASS pinned synthetic fixture SHA-256
+PASS committed-create recovery: green, empty, 3 shards x 2 Active replicas
+PASS 12 fixture points uploaded
+PASS https://qdrant-0.qdrant-headless:6333: 12/12 points + 4/4 filters
+PASS https://qdrant-1.qdrant-headless:6333: 12/12 points + 4/4 filters
+PASS https://qdrant-2.qdrant-headless:6333: 12/12 points + 4/4 filters
+SUMMARY: SEED-EXISTING PASS; verified 3 endpoints; 12/12 vectors + 4/4 filters on each

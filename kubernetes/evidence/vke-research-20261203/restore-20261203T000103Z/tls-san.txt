@@ -1,0 +1,4 @@
+subject=CN = qdrant.qdrant.svc.cluster.local
+issuer=CN = VCD2105 Frankfurt Lab CA
+X509v3 Subject Alternative Name: 
+    DNS:qdrant, DNS:qdrant.qdrant, DNS:qdrant.qdrant.svc, DNS:qdrant.qdrant.svc.cluster.local, DNS:qdrant-0, DNS:qdrant-0.qdrant-headless, DNS:qdrant-0.qdrant-headless.qdrant, DNS:qdrant-0.qdrant-headless.qdrant.svc, DNS:qdrant-0.qdrant-headless.qdrant.svc.cluster.local, DNS:qdrant-1, DNS:qdrant-1.qdrant-headless, DNS:qdrant-1.qdrant-headless.qdrant, DNS:qdrant-1.qdrant-headless.qdrant.svc, DNS:qdrant-1.qdrant-headless.qdrant.svc.cluster.local, DNS:qdrant-2, DNS:qdrant-2.qdrant-headless, DNS:qdrant-2.qdrant-headless.qdrant, DNS:qdrant-2.qdrant-headless.qdrant.svc, DNS:qdrant-2.qdrant-headless.qdrant.svc.cluster.local

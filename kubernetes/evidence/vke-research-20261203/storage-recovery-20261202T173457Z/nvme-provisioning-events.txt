@@ -1,0 +1,26 @@
+LAST SEEN   TYPE      REASON                 OBJECT                                          MESSAGE
+27s         Normal    ExternalProvisioning   persistentvolumeclaim/qdrant-storage-qdrant-1   Waiting for a volume to be created either by the external provisioner 'block.csi.vultr.com' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+15m         Normal    SuccessfulCreate       statefulset/qdrant                              Create Claim qdrant-storage-qdrant-0 Pod qdrant-0 in StatefulSet qdrant success
+15m         Normal    SuccessfulCreate       statefulset/qdrant                              Create Pod qdrant-1 in StatefulSet qdrant successful
+15m         Warning   FailedScheduling       pod/qdrant-1                                    0/3 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+15m         Normal    SuccessfulCreate       statefulset/qdrant                              Create Pod qdrant-2 in StatefulSet qdrant successful
+15m         Normal    SuccessfulCreate       statefulset/qdrant                              Create Claim qdrant-storage-qdrant-1 Pod qdrant-1 in StatefulSet qdrant success
+15m         Warning   FailedScheduling       pod/qdrant-2                                    0/3 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+4m2s        Normal    Provisioning           persistentvolumeclaim/qdrant-storage-qdrant-1   External provisioner is provisioning volume for claim "qdrant/qdrant-storage-qdrant-1"
+15m         Normal    SuccessfulCreate       statefulset/qdrant                              Create Pod qdrant-0 in StatefulSet qdrant successful
+27s         Normal    ExternalProvisioning   persistentvolumeclaim/qdrant-storage-qdrant-0   Waiting for a volume to be created either by the external provisioner 'block.csi.vultr.com' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+4m2s        Normal    Provisioning           persistentvolumeclaim/qdrant-storage-qdrant-0   External provisioner is provisioning volume for claim "qdrant/qdrant-storage-qdrant-0"
+15m         Normal    NoPods                 poddisruptionbudget/qdrant                      No matching pods found
+27s         Normal    ExternalProvisioning   persistentvolumeclaim/qdrant-storage-qdrant-2   Waiting for a volume to be created either by the external provisioner 'block.csi.vultr.com' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+15m         Normal    SuccessfulCreate       statefulset/qdrant                              Create Claim qdrant-storage-qdrant-2 Pod qdrant-2 in StatefulSet qdrant success
+15m         Warning   FailedScheduling       pod/qdrant-0                                    0/3 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+4m1s        Normal    Provisioning           persistentvolumeclaim/qdrant-storage-qdrant-2   External provisioner is provisioning volume for claim "qdrant/qdrant-storage-qdrant-2"
+4m1s        Warning   ProvisioningFailed     persistentvolumeclaim/qdrant-storage-qdrant-0   failed to provision volume with StorageClass "vultr-block-storage": rpc error: code = Internal desc = CreateVolume: could not create a new volume: storage handler unable to create block storage : {"error":"Unable to add block storage: Unable to find a block storage cluster in that location.\n","status":400}
+4m1s        Warning   ProvisioningFailed     persistentvolumeclaim/qdrant-storage-qdrant-1   failed to provision volume with StorageClass "vultr-block-storage": rpc error: code = Internal desc = CreateVolume: could not create a new volume: storage handler unable to create block storage : {"error":"Unable to add block storage: Unable to find a block storage cluster in that location.\n","status":400}
+4m          Warning   ProvisioningFailed     persistentvolumeclaim/qdrant-storage-qdrant-2   failed to provision volume with StorageClass "vultr-block-storage": rpc error: code = Internal desc = CreateVolume: could not create a new volume: storage handler unable to create block storage : {"error":"Unable to add block storage: Unable to find a block storage cluster in that location.\n","status":400}
+4m59s       Normal    NotTriggerScaleUp      pod/qdrant-0                                    pod didn't trigger scale-up:
+4m59s       Normal    NotTriggerScaleUp      pod/qdrant-2                                    pod didn't trigger scale-up:
+4m59s       Normal    NotTriggerScaleUp      pod/qdrant-1                                    pod didn't trigger scale-up:
+5m16s       Warning   FailedScheduling       pod/qdrant-2                                    0/3 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+5m16s       Warning   FailedScheduling       pod/qdrant-1                                    0/3 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+5m16s       Warning   FailedScheduling       pod/qdrant-0                                    0/3 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found

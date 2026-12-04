@@ -1,0 +1,19 @@
+{
+  "result": {
+    "points": [
+      {
+        "id": "00408c55-93ee-5ab0-a1b5-670ed0453a54",
+        "version": 1,
+        "score": 0.9701425,
+        "payload": {
+          "category": "analytics",
+          "year": 2026,
+          "visibility": "public",
+          "source_id": "doc-009"
+        }
+      }
+    ]
+  },
+  "status": "ok",
+  "time": 0.002453248
+}

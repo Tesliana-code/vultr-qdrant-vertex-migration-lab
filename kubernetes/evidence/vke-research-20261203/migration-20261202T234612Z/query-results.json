@@ -1,0 +1,46 @@
+[
+  {
+    "query": "all_operations",
+    "expected": [
+      "doc-001",
+      "doc-002",
+      "doc-003",
+      "doc-010"
+    ],
+    "actual": [
+      "doc-001",
+      "doc-002",
+      "doc-003",
+      "doc-010"
+    ],
+    "status": "PASS"
+  },
+  {
+    "query": "public_security",
+    "expected": [
+      "doc-004",
+      "doc-006"
+    ],
+    "actual": [
+      "doc-004",
+      "doc-006"
+    ],
+    "status": "PASS"
+  },
+  {
+    "query": "recent_public_analytics",
+    "expected": [
+      "doc-009"
+    ],
+    "actual": [
+      "doc-009"
+    ],
+    "status": "PASS"
+  },
+  {
+    "query": "empty_filter",
+    "expected": [],
+    "actual": [],
+    "status": "PASS"
+  }
+]

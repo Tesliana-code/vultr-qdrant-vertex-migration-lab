@@ -1,0 +1,14 @@
+{
+  "result": {
+    "collections": [
+      {
+        "name": "vertex_migration_v1"
+      },
+      {
+        "name": "vertex_restore_d2ab124652f9"
+      }
+    ]
+  },
+  "status": "ok",
+  "time": 9.279e-06
+}

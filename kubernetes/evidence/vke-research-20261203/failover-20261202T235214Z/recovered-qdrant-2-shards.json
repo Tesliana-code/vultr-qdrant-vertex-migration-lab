@@ -1,0 +1,73 @@
+{
+  "result": {
+    "peer_id": 3607095608391327,
+    "shard_count": 6,
+    "local_shards": [
+      {
+        "shard_id": 0,
+        "points_count": 2,
+        "state": "Active"
+      },
+      {
+        "shard_id": 2,
+        "points_count": 2,
+        "state": "Active"
+      },
+      {
+        "shard_id": 3,
+        "points_count": 3,
+        "state": "Active"
+      },
+      {
+        "shard_id": 5,
+        "points_count": 2,
+        "state": "Active"
+      }
+    ],
+    "remote_shards": [
+      {
+        "shard_id": 0,
+        "peer_id": 8872148042409462,
+        "state": "Active"
+      },
+      {
+        "shard_id": 1,
+        "peer_id": 8872148042409462,
+        "state": "Active"
+      },
+      {
+        "shard_id": 1,
+        "peer_id": 7449245371708253,
+        "state": "Active"
+      },
+      {
+        "shard_id": 2,
+        "peer_id": 7449245371708253,
+        "state": "Active"
+      },
+      {
+        "shard_id": 3,
+        "peer_id": 8872148042409462,
+        "state": "Active"
+      },
+      {
+        "shard_id": 4,
+        "peer_id": 8872148042409462,
+        "state": "Active"
+      },
+      {
+        "shard_id": 4,
+        "peer_id": 7449245371708253,
+        "state": "Active"
+      },
+      {
+        "shard_id": 5,
+        "peer_id": 7449245371708253,
+        "state": "Active"
+      }
+    ],
+    "shard_transfers": []
+  },
+  "status": "ok",
+  "time": 0.000442426
+}
