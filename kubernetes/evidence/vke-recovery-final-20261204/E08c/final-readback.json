@@ -1,0 +1,2558 @@
+[
+  {
+    "pod": "qdrant-0",
+    "collection": "vertex_migration_v1",
+    "info": {
+      "http": 200,
+      "body": {
+        "result": {
+          "status": "green",
+          "optimizer_status": "ok",
+          "indexed_vectors_count": 0,
+          "points_count": 12,
+          "segments_count": 12,
+          "config": {
+            "params": {
+              "vectors": {
+                "size": 8,
+                "distance": "Cosine"
+              },
+              "shard_number": 6,
+              "replication_factor": 2,
+              "write_consistency_factor": 2,
+              "on_disk_payload": true
+            },
+            "hnsw_config": {
+              "m": 16,
+              "ef_construct": 100,
+              "full_scan_threshold": 10000,
+              "max_indexing_threads": 0,
+              "on_disk": false
+            },
+            "optimizer_config": {
+              "deleted_threshold": 0.2,
+              "vacuum_min_vector_number": 1000,
+              "default_segment_number": 0,
+              "max_segment_size": null,
+              "memmap_threshold": null,
+              "indexing_threshold": 10000,
+              "flush_interval_sec": 5,
+              "max_optimization_threads": null,
+              "prevent_unoptimized": null
+            },
+            "wal_config": {
+              "wal_capacity_mb": 32,
+              "wal_segments_ahead": 0,
+              "wal_retain_closed": 1
+            },
+            "quantization_config": null
+          },
+          "payload_schema": {},
+          "update_queue": {
+            "length": 0
+          },
+          "created_at": "2026-12-02T23:46:14.412Z"
+        },
+        "status": "ok",
+        "time": 0.0051165
+      }
+    },
+    "cluster": {
+      "http": 200,
+      "body": {
+        "result": {
+          "peer_id": 8872148042409462,
+          "shard_count": 6,
+          "local_shards": [
+            {
+              "shard_id": 0,
+              "points_count": 2,
+              "state": "Active"
+            },
+            {
+              "shard_id": 1,
+              "points_count": 1,
+              "state": "Active"
+            },
+            {
+              "shard_id": 3,
+              "points_count": 3,
+              "state": "Active"
+            },
+            {
+              "shard_id": 4,
+              "points_count": 2,
+              "state": "Active"
+            }
+          ],
+          "remote_shards": [
+            {
+              "shard_id": 0,
+              "peer_id": 3607095608391327,
+              "state": "Active"
+            },
+            {
+              "shard_id": 1,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            },
+            {
+              "shard_id": 2,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            },
+            {
+              "shard_id": 2,
+              "peer_id": 3607095608391327,
+              "state": "Active"
+            },
+            {
+              "shard_id": 3,
+              "peer_id": 3607095608391327,
+              "state": "Active"
+            },
+            {
+              "shard_id": 4,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            },
+            {
+              "shard_id": 5,
+              "peer_id": 3607095608391327,
+              "state": "Active"
+            },
+            {
+              "shard_id": 5,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            }
+          ],
+          "shard_transfers": []
+        },
+        "status": "ok",
+        "time": 0.000303602
+      }
+    },
+    "count": {
+      "http": 200,
+      "body": {
+        "result": {
+          "count": 12
+        },
+        "status": "ok",
+        "time": 0.002354629
+      }
+    },
+    "points": {
+      "http": 200,
+      "body": {
+        "result": {
+          "points": [
+            {
+              "id": "00408c55-93ee-5ab0-a1b5-670ed0453a54",
+              "payload": {
+                "year": 2026,
+                "visibility": "public",
+                "category": "analytics",
+                "source_id": "doc-009"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "1359b3df-53af-5b6f-9d44-7e9c7f786f08",
+              "payload": {
+                "source_id": "doc-012",
+                "category": "analytics",
+                "visibility": "public",
+                "year": 2025
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "34e096c4-d000-53af-8ced-221760cd97d9",
+              "payload": {
+                "source_id": "doc-007",
+                "category": "analytics",
+                "visibility": "public",
+                "year": 2024
+              },
+              "vector": [
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "3ed4038a-93db-58c2-bcf1-2bdebd9e1791",
+              "payload": {
+                "visibility": "internal",
+                "year": 2025,
+                "category": "analytics",
+                "source_id": "doc-008"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "605da8f6-903c-5941-95f1-b4b77d440550",
+              "payload": {
+                "source_id": "doc-004",
+                "category": "security",
+                "visibility": "public",
+                "year": 2024
+              },
+              "vector": [
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "61c8e485-b8dd-55a6-a50c-a21277be1990",
+              "payload": {
+                "source_id": "doc-006",
+                "category": "security",
+                "visibility": "public",
+                "year": 2026
+              },
+              "vector": [
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "722513f9-1a27-5ff7-946c-e26eb301093f",
+              "payload": {
+                "source_id": "doc-010",
+                "category": "operations",
+                "visibility": "public",
+                "year": 2026
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "9b979c43-288b-501b-9e02-bd1042e7ad26",
+              "payload": {
+                "source_id": "doc-005",
+                "category": "security",
+                "visibility": "internal",
+                "year": 2025
+              },
+              "vector": [
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "afd25a86-a434-5984-9e02-b4c0a8a01fee",
+              "payload": {
+                "category": "security",
+                "year": 2026,
+                "source_id": "doc-011",
+                "visibility": "internal"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "b827f091-be98-5db5-b692-7ea38d10f2f3",
+              "payload": {
+                "source_id": "doc-002",
+                "category": "operations",
+                "visibility": "internal",
+                "year": 2025
+              },
+              "vector": [
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "cf73eb71-42bb-5a1b-994c-c9141e6a3bb5",
+              "payload": {
+                "source_id": "doc-003",
+                "category": "operations",
+                "visibility": "public",
+                "year": 2026
+              },
+              "vector": [
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "eb988a8e-9af2-5d3c-a02a-234bd71a901a",
+              "payload": {
+                "source_id": "doc-001",
+                "category": "operations",
+                "visibility": "public",
+                "year": 2024
+              },
+              "vector": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "next_page_offset": null
+        },
+        "status": "ok",
+        "time": 0.002665567
+      }
+    },
+    "queries": [
+      {
+        "name": "all_operations",
+        "http": 200,
+        "actual": [
+          "doc-001",
+          "doc-002",
+          "doc-003",
+          "doc-010"
+        ],
+        "pass": true
+      },
+      {
+        "name": "public_security",
+        "http": 200,
+        "actual": [
+          "doc-004",
+          "doc-006"
+        ],
+        "pass": true
+      },
+      {
+        "name": "recent_public_analytics",
+        "http": 200,
+        "actual": [
+          "doc-009"
+        ],
+        "pass": true
+      },
+      {
+        "name": "empty_filter",
+        "http": 200,
+        "actual": [],
+        "pass": true
+      }
+    ]
+  },
+  {
+    "pod": "qdrant-0",
+    "collection": "vertex_restore_e08b_20261204t075524z",
+    "info": {
+      "http": 200,
+      "body": {
+        "result": {
+          "status": "green",
+          "optimizer_status": "ok",
+          "indexed_vectors_count": 0,
+          "points_count": 12,
+          "segments_count": 12,
+          "config": {
+            "params": {
+              "vectors": {
+                "size": 8,
+                "distance": "Cosine"
+              },
+              "shard_number": 6,
+              "replication_factor": 2,
+              "write_consistency_factor": 2,
+              "on_disk_payload": true
+            },
+            "hnsw_config": {
+              "m": 16,
+              "ef_construct": 100,
+              "full_scan_threshold": 10000,
+              "max_indexing_threads": 0,
+              "on_disk": false
+            },
+            "optimizer_config": {
+              "deleted_threshold": 0.2,
+              "vacuum_min_vector_number": 1000,
+              "default_segment_number": 0,
+              "max_segment_size": null,
+              "memmap_threshold": null,
+              "indexing_threshold": 10000,
+              "flush_interval_sec": 5,
+              "max_optimization_threads": null,
+              "prevent_unoptimized": null
+            },
+            "wal_config": {
+              "wal_capacity_mb": 32,
+              "wal_segments_ahead": 0,
+              "wal_retain_closed": 1
+            },
+            "quantization_config": null
+          },
+          "payload_schema": {},
+          "update_queue": {
+            "length": 0
+          },
+          "created_at": "2026-12-02T23:46:14.412Z"
+        },
+        "status": "ok",
+        "time": 0.002373379
+      }
+    },
+    "cluster": {
+      "http": 200,
+      "body": {
+        "result": {
+          "peer_id": 8872148042409462,
+          "shard_count": 6,
+          "local_shards": [
+            {
+              "shard_id": 0,
+              "points_count": 2,
+              "state": "Active"
+            },
+            {
+              "shard_id": 1,
+              "points_count": 1,
+              "state": "Active"
+            },
+            {
+              "shard_id": 2,
+              "points_count": 2,
+              "state": "Active"
+            },
+            {
+              "shard_id": 3,
+              "points_count": 3,
+              "state": "Active"
+            },
+            {
+              "shard_id": 4,
+              "points_count": 2,
+              "state": "Active"
+            }
+          ],
+          "remote_shards": [
+            {
+              "shard_id": 0,
+              "peer_id": 3607095608391327,
+              "state": "Active"
+            },
+            {
+              "shard_id": 1,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            },
+            {
+              "shard_id": 2,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            },
+            {
+              "shard_id": 2,
+              "peer_id": 3607095608391327,
+              "state": "Active"
+            },
+            {
+              "shard_id": 3,
+              "peer_id": 3607095608391327,
+              "state": "Active"
+            },
+            {
+              "shard_id": 3,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            },
+            {
+              "shard_id": 4,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            },
+            {
+              "shard_id": 5,
+              "peer_id": 3607095608391327,
+              "state": "Active"
+            },
+            {
+              "shard_id": 5,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            }
+          ],
+          "shard_transfers": []
+        },
+        "status": "ok",
+        "time": 0.000310293
+      }
+    },
+    "count": {
+      "http": 200,
+      "body": {
+        "result": {
+          "count": 12
+        },
+        "status": "ok",
+        "time": 0.001448851
+      }
+    },
+    "points": {
+      "http": 200,
+      "body": {
+        "result": {
+          "points": [
+            {
+              "id": "00408c55-93ee-5ab0-a1b5-670ed0453a54",
+              "payload": {
+                "category": "analytics",
+                "source_id": "doc-009",
+                "visibility": "public",
+                "year": 2026
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "1359b3df-53af-5b6f-9d44-7e9c7f786f08",
+              "payload": {
+                "visibility": "public",
+                "category": "analytics",
+                "year": 2025,
+                "source_id": "doc-012"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "34e096c4-d000-53af-8ced-221760cd97d9",
+              "payload": {
+                "source_id": "doc-007",
+                "category": "analytics",
+                "visibility": "public",
+                "year": 2024
+              },
+              "vector": [
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "3ed4038a-93db-58c2-bcf1-2bdebd9e1791",
+              "payload": {
+                "year": 2025,
+                "category": "analytics",
+                "source_id": "doc-008",
+                "visibility": "internal"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "605da8f6-903c-5941-95f1-b4b77d440550",
+              "payload": {
+                "source_id": "doc-004",
+                "category": "security",
+                "visibility": "public",
+                "year": 2024
+              },
+              "vector": [
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "61c8e485-b8dd-55a6-a50c-a21277be1990",
+              "payload": {
+                "source_id": "doc-006",
+                "category": "security",
+                "visibility": "public",
+                "year": 2026
+              },
+              "vector": [
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "722513f9-1a27-5ff7-946c-e26eb301093f",
+              "payload": {
+                "source_id": "doc-010",
+                "category": "operations",
+                "visibility": "public",
+                "year": 2026
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "9b979c43-288b-501b-9e02-bd1042e7ad26",
+              "payload": {
+                "source_id": "doc-005",
+                "category": "security",
+                "visibility": "internal",
+                "year": 2025
+              },
+              "vector": [
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "afd25a86-a434-5984-9e02-b4c0a8a01fee",
+              "payload": {
+                "category": "security",
+                "source_id": "doc-011",
+                "year": 2026,
+                "visibility": "internal"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "b827f091-be98-5db5-b692-7ea38d10f2f3",
+              "payload": {
+                "source_id": "doc-002",
+                "category": "operations",
+                "visibility": "internal",
+                "year": 2025
+              },
+              "vector": [
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "cf73eb71-42bb-5a1b-994c-c9141e6a3bb5",
+              "payload": {
+                "source_id": "doc-003",
+                "category": "operations",
+                "visibility": "public",
+                "year": 2026
+              },
+              "vector": [
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "eb988a8e-9af2-5d3c-a02a-234bd71a901a",
+              "payload": {
+                "source_id": "doc-001",
+                "category": "operations",
+                "visibility": "public",
+                "year": 2024
+              },
+              "vector": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "next_page_offset": null
+        },
+        "status": "ok",
+        "time": 0.003603081
+      }
+    },
+    "queries": [
+      {
+        "name": "all_operations",
+        "http": 200,
+        "actual": [
+          "doc-001",
+          "doc-002",
+          "doc-003",
+          "doc-010"
+        ],
+        "pass": true
+      },
+      {
+        "name": "public_security",
+        "http": 200,
+        "actual": [
+          "doc-004",
+          "doc-006"
+        ],
+        "pass": true
+      },
+      {
+        "name": "recent_public_analytics",
+        "http": 200,
+        "actual": [
+          "doc-009"
+        ],
+        "pass": true
+      },
+      {
+        "name": "empty_filter",
+        "http": 200,
+        "actual": [],
+        "pass": true
+      }
+    ]
+  },
+  {
+    "pod": "qdrant-1",
+    "collection": "vertex_migration_v1",
+    "info": {
+      "http": 200,
+      "body": {
+        "result": {
+          "status": "green",
+          "optimizer_status": "ok",
+          "indexed_vectors_count": 0,
+          "points_count": 12,
+          "segments_count": 12,
+          "config": {
+            "params": {
+              "vectors": {
+                "size": 8,
+                "distance": "Cosine"
+              },
+              "shard_number": 6,
+              "replication_factor": 2,
+              "write_consistency_factor": 2,
+              "on_disk_payload": true
+            },
+            "hnsw_config": {
+              "m": 16,
+              "ef_construct": 100,
+              "full_scan_threshold": 10000,
+              "max_indexing_threads": 0,
+              "on_disk": false
+            },
+            "optimizer_config": {
+              "deleted_threshold": 0.2,
+              "vacuum_min_vector_number": 1000,
+              "default_segment_number": 0,
+              "max_segment_size": null,
+              "memmap_threshold": null,
+              "indexing_threshold": 10000,
+              "flush_interval_sec": 5,
+              "max_optimization_threads": null,
+              "prevent_unoptimized": null
+            },
+            "wal_config": {
+              "wal_capacity_mb": 32,
+              "wal_segments_ahead": 0,
+              "wal_retain_closed": 1
+            },
+            "quantization_config": null
+          },
+          "payload_schema": {},
+          "update_queue": {
+            "length": 0
+          },
+          "created_at": "2026-12-02T23:46:14.412Z"
+        },
+        "status": "ok",
+        "time": 0.002064197
+      }
+    },
+    "cluster": {
+      "http": 200,
+      "body": {
+        "result": {
+          "peer_id": 7449245371708253,
+          "shard_count": 6,
+          "local_shards": [
+            {
+              "shard_id": 1,
+              "points_count": 1,
+              "state": "Active"
+            },
+            {
+              "shard_id": 2,
+              "points_count": 2,
+              "state": "Active"
+            },
+            {
+              "shard_id": 4,
+              "points_count": 2,
+              "state": "Active"
+            },
+            {
+              "shard_id": 5,
+              "points_count": 2,
+              "state": "Active"
+            }
+          ],
+          "remote_shards": [
+            {
+              "shard_id": 0,
+              "peer_id": 3607095608391327,
+              "state": "Active"
+            },
+            {
+              "shard_id": 0,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 1,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 2,
+              "peer_id": 3607095608391327,
+              "state": "Active"
+            },
+            {
+              "shard_id": 3,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 3,
+              "peer_id": 3607095608391327,
+              "state": "Active"
+            },
+            {
+              "shard_id": 4,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 5,
+              "peer_id": 3607095608391327,
+              "state": "Active"
+            }
+          ],
+          "shard_transfers": []
+        },
+        "status": "ok",
+        "time": 0.000259494
+      }
+    },
+    "count": {
+      "http": 200,
+      "body": {
+        "result": {
+          "count": 12
+        },
+        "status": "ok",
+        "time": 0.002245948
+      }
+    },
+    "points": {
+      "http": 200,
+      "body": {
+        "result": {
+          "points": [
+            {
+              "id": "00408c55-93ee-5ab0-a1b5-670ed0453a54",
+              "payload": {
+                "year": 2026,
+                "category": "analytics",
+                "visibility": "public",
+                "source_id": "doc-009"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "1359b3df-53af-5b6f-9d44-7e9c7f786f08",
+              "payload": {
+                "visibility": "public",
+                "category": "analytics",
+                "year": 2025,
+                "source_id": "doc-012"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "34e096c4-d000-53af-8ced-221760cd97d9",
+              "payload": {
+                "category": "analytics",
+                "visibility": "public",
+                "year": 2024,
+                "source_id": "doc-007"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "3ed4038a-93db-58c2-bcf1-2bdebd9e1791",
+              "payload": {
+                "category": "analytics",
+                "year": 2025,
+                "source_id": "doc-008",
+                "visibility": "internal"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "605da8f6-903c-5941-95f1-b4b77d440550",
+              "payload": {
+                "visibility": "public",
+                "year": 2024,
+                "category": "security",
+                "source_id": "doc-004"
+              },
+              "vector": [
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "61c8e485-b8dd-55a6-a50c-a21277be1990",
+              "payload": {
+                "visibility": "public",
+                "category": "security",
+                "year": 2026,
+                "source_id": "doc-006"
+              },
+              "vector": [
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "722513f9-1a27-5ff7-946c-e26eb301093f",
+              "payload": {
+                "category": "operations",
+                "visibility": "public",
+                "year": 2026,
+                "source_id": "doc-010"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "9b979c43-288b-501b-9e02-bd1042e7ad26",
+              "payload": {
+                "source_id": "doc-005",
+                "visibility": "internal",
+                "category": "security",
+                "year": 2025
+              },
+              "vector": [
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "afd25a86-a434-5984-9e02-b4c0a8a01fee",
+              "payload": {
+                "category": "security",
+                "source_id": "doc-011",
+                "year": 2026,
+                "visibility": "internal"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "b827f091-be98-5db5-b692-7ea38d10f2f3",
+              "payload": {
+                "year": 2025,
+                "visibility": "internal",
+                "source_id": "doc-002",
+                "category": "operations"
+              },
+              "vector": [
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "cf73eb71-42bb-5a1b-994c-c9141e6a3bb5",
+              "payload": {
+                "source_id": "doc-003",
+                "year": 2026,
+                "visibility": "public",
+                "category": "operations"
+              },
+              "vector": [
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "eb988a8e-9af2-5d3c-a02a-234bd71a901a",
+              "payload": {
+                "category": "operations",
+                "source_id": "doc-001",
+                "visibility": "public",
+                "year": 2024
+              },
+              "vector": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "next_page_offset": null
+        },
+        "status": "ok",
+        "time": 0.002116557
+      }
+    },
+    "queries": [
+      {
+        "name": "all_operations",
+        "http": 200,
+        "actual": [
+          "doc-001",
+          "doc-002",
+          "doc-003",
+          "doc-010"
+        ],
+        "pass": true
+      },
+      {
+        "name": "public_security",
+        "http": 200,
+        "actual": [
+          "doc-004",
+          "doc-006"
+        ],
+        "pass": true
+      },
+      {
+        "name": "recent_public_analytics",
+        "http": 200,
+        "actual": [
+          "doc-009"
+        ],
+        "pass": true
+      },
+      {
+        "name": "empty_filter",
+        "http": 200,
+        "actual": [],
+        "pass": true
+      }
+    ]
+  },
+  {
+    "pod": "qdrant-1",
+    "collection": "vertex_restore_e08b_20261204t075524z",
+    "info": {
+      "http": 200,
+      "body": {
+        "result": {
+          "status": "green",
+          "optimizer_status": "ok",
+          "indexed_vectors_count": 0,
+          "points_count": 12,
+          "segments_count": 12,
+          "config": {
+            "params": {
+              "vectors": {
+                "size": 8,
+                "distance": "Cosine"
+              },
+              "shard_number": 6,
+              "replication_factor": 2,
+              "write_consistency_factor": 2,
+              "on_disk_payload": true
+            },
+            "hnsw_config": {
+              "m": 16,
+              "ef_construct": 100,
+              "full_scan_threshold": 10000,
+              "max_indexing_threads": 0,
+              "on_disk": false
+            },
+            "optimizer_config": {
+              "deleted_threshold": 0.2,
+              "vacuum_min_vector_number": 1000,
+              "default_segment_number": 0,
+              "max_segment_size": null,
+              "memmap_threshold": null,
+              "indexing_threshold": 10000,
+              "flush_interval_sec": 5,
+              "max_optimization_threads": null,
+              "prevent_unoptimized": null
+            },
+            "wal_config": {
+              "wal_capacity_mb": 32,
+              "wal_segments_ahead": 0,
+              "wal_retain_closed": 1
+            },
+            "quantization_config": null
+          },
+          "payload_schema": {},
+          "update_queue": {
+            "length": 0
+          },
+          "created_at": "2026-12-02T23:46:14.412Z"
+        },
+        "status": "ok",
+        "time": 0.001981214
+      }
+    },
+    "cluster": {
+      "http": 200,
+      "body": {
+        "result": {
+          "peer_id": 7449245371708253,
+          "shard_count": 6,
+          "local_shards": [
+            {
+              "shard_id": 1,
+              "points_count": 1,
+              "state": "Active"
+            },
+            {
+              "shard_id": 2,
+              "points_count": 2,
+              "state": "Active"
+            },
+            {
+              "shard_id": 3,
+              "points_count": 3,
+              "state": "Active"
+            },
+            {
+              "shard_id": 4,
+              "points_count": 2,
+              "state": "Active"
+            },
+            {
+              "shard_id": 5,
+              "points_count": 2,
+              "state": "Active"
+            }
+          ],
+          "remote_shards": [
+            {
+              "shard_id": 0,
+              "peer_id": 3607095608391327,
+              "state": "Active"
+            },
+            {
+              "shard_id": 0,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 1,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 2,
+              "peer_id": 3607095608391327,
+              "state": "Active"
+            },
+            {
+              "shard_id": 2,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 3,
+              "peer_id": 3607095608391327,
+              "state": "Active"
+            },
+            {
+              "shard_id": 3,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 4,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 5,
+              "peer_id": 3607095608391327,
+              "state": "Active"
+            }
+          ],
+          "shard_transfers": []
+        },
+        "status": "ok",
+        "time": 0.000298819
+      }
+    },
+    "count": {
+      "http": 200,
+      "body": {
+        "result": {
+          "count": 12
+        },
+        "status": "ok",
+        "time": 0.001511982
+      }
+    },
+    "points": {
+      "http": 200,
+      "body": {
+        "result": {
+          "points": [
+            {
+              "id": "00408c55-93ee-5ab0-a1b5-670ed0453a54",
+              "payload": {
+                "year": 2026,
+                "category": "analytics",
+                "visibility": "public",
+                "source_id": "doc-009"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "1359b3df-53af-5b6f-9d44-7e9c7f786f08",
+              "payload": {
+                "visibility": "public",
+                "category": "analytics",
+                "year": 2025,
+                "source_id": "doc-012"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "34e096c4-d000-53af-8ced-221760cd97d9",
+              "payload": {
+                "category": "analytics",
+                "visibility": "public",
+                "year": 2024,
+                "source_id": "doc-007"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "3ed4038a-93db-58c2-bcf1-2bdebd9e1791",
+              "payload": {
+                "category": "analytics",
+                "year": 2025,
+                "source_id": "doc-008",
+                "visibility": "internal"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "605da8f6-903c-5941-95f1-b4b77d440550",
+              "payload": {
+                "category": "security",
+                "visibility": "public",
+                "year": 2024,
+                "source_id": "doc-004"
+              },
+              "vector": [
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "61c8e485-b8dd-55a6-a50c-a21277be1990",
+              "payload": {
+                "source_id": "doc-006",
+                "category": "security",
+                "visibility": "public",
+                "year": 2026
+              },
+              "vector": [
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "722513f9-1a27-5ff7-946c-e26eb301093f",
+              "payload": {
+                "source_id": "doc-010",
+                "category": "operations",
+                "visibility": "public",
+                "year": 2026
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "9b979c43-288b-501b-9e02-bd1042e7ad26",
+              "payload": {
+                "source_id": "doc-005",
+                "category": "security",
+                "visibility": "internal",
+                "year": 2025
+              },
+              "vector": [
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "afd25a86-a434-5984-9e02-b4c0a8a01fee",
+              "payload": {
+                "category": "security",
+                "source_id": "doc-011",
+                "year": 2026,
+                "visibility": "internal"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "b827f091-be98-5db5-b692-7ea38d10f2f3",
+              "payload": {
+                "year": 2025,
+                "visibility": "internal",
+                "source_id": "doc-002",
+                "category": "operations"
+              },
+              "vector": [
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "cf73eb71-42bb-5a1b-994c-c9141e6a3bb5",
+              "payload": {
+                "source_id": "doc-003",
+                "year": 2026,
+                "visibility": "public",
+                "category": "operations"
+              },
+              "vector": [
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "eb988a8e-9af2-5d3c-a02a-234bd71a901a",
+              "payload": {
+                "source_id": "doc-001",
+                "category": "operations",
+                "visibility": "public",
+                "year": 2024
+              },
+              "vector": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "next_page_offset": null
+        },
+        "status": "ok",
+        "time": 0.002023571
+      }
+    },
+    "queries": [
+      {
+        "name": "all_operations",
+        "http": 200,
+        "actual": [
+          "doc-001",
+          "doc-002",
+          "doc-003",
+          "doc-010"
+        ],
+        "pass": true
+      },
+      {
+        "name": "public_security",
+        "http": 200,
+        "actual": [
+          "doc-004",
+          "doc-006"
+        ],
+        "pass": true
+      },
+      {
+        "name": "recent_public_analytics",
+        "http": 200,
+        "actual": [
+          "doc-009"
+        ],
+        "pass": true
+      },
+      {
+        "name": "empty_filter",
+        "http": 200,
+        "actual": [],
+        "pass": true
+      }
+    ]
+  },
+  {
+    "pod": "qdrant-2",
+    "collection": "vertex_migration_v1",
+    "info": {
+      "http": 200,
+      "body": {
+        "result": {
+          "status": "green",
+          "optimizer_status": "ok",
+          "indexed_vectors_count": 0,
+          "points_count": 12,
+          "segments_count": 12,
+          "config": {
+            "params": {
+              "vectors": {
+                "size": 8,
+                "distance": "Cosine"
+              },
+              "shard_number": 6,
+              "replication_factor": 2,
+              "write_consistency_factor": 2,
+              "on_disk_payload": true
+            },
+            "hnsw_config": {
+              "m": 16,
+              "ef_construct": 100,
+              "full_scan_threshold": 10000,
+              "max_indexing_threads": 0,
+              "on_disk": false
+            },
+            "optimizer_config": {
+              "deleted_threshold": 0.2,
+              "vacuum_min_vector_number": 1000,
+              "default_segment_number": 0,
+              "max_segment_size": null,
+              "memmap_threshold": null,
+              "indexing_threshold": 10000,
+              "flush_interval_sec": 5,
+              "max_optimization_threads": null,
+              "prevent_unoptimized": null
+            },
+            "wal_config": {
+              "wal_capacity_mb": 32,
+              "wal_segments_ahead": 0,
+              "wal_retain_closed": 1
+            },
+            "quantization_config": null
+          },
+          "payload_schema": {},
+          "update_queue": {
+            "length": 0
+          },
+          "created_at": "2026-12-02T23:46:14.412Z"
+        },
+        "status": "ok",
+        "time": 0.002970072
+      }
+    },
+    "cluster": {
+      "http": 200,
+      "body": {
+        "result": {
+          "peer_id": 3607095608391327,
+          "shard_count": 6,
+          "local_shards": [
+            {
+              "shard_id": 0,
+              "points_count": 2,
+              "state": "Active"
+            },
+            {
+              "shard_id": 2,
+              "points_count": 2,
+              "state": "Active"
+            },
+            {
+              "shard_id": 3,
+              "points_count": 3,
+              "state": "Active"
+            },
+            {
+              "shard_id": 5,
+              "points_count": 2,
+              "state": "Active"
+            }
+          ],
+          "remote_shards": [
+            {
+              "shard_id": 0,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 1,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 1,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            },
+            {
+              "shard_id": 2,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            },
+            {
+              "shard_id": 3,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 4,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 4,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            },
+            {
+              "shard_id": 5,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            }
+          ],
+          "shard_transfers": []
+        },
+        "status": "ok",
+        "time": 0.00055184
+      }
+    },
+    "count": {
+      "http": 200,
+      "body": {
+        "result": {
+          "count": 12
+        },
+        "status": "ok",
+        "time": 0.001829554
+      }
+    },
+    "points": {
+      "http": 200,
+      "body": {
+        "result": {
+          "points": [
+            {
+              "id": "00408c55-93ee-5ab0-a1b5-670ed0453a54",
+              "payload": {
+                "source_id": "doc-009",
+                "year": 2026,
+                "visibility": "public",
+                "category": "analytics"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "1359b3df-53af-5b6f-9d44-7e9c7f786f08",
+              "payload": {
+                "visibility": "public",
+                "year": 2025,
+                "category": "analytics",
+                "source_id": "doc-012"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "34e096c4-d000-53af-8ced-221760cd97d9",
+              "payload": {
+                "visibility": "public",
+                "source_id": "doc-007",
+                "category": "analytics",
+                "year": 2024
+              },
+              "vector": [
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "3ed4038a-93db-58c2-bcf1-2bdebd9e1791",
+              "payload": {
+                "source_id": "doc-008",
+                "visibility": "internal",
+                "year": 2025,
+                "category": "analytics"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "605da8f6-903c-5941-95f1-b4b77d440550",
+              "payload": {
+                "visibility": "public",
+                "year": 2024,
+                "category": "security",
+                "source_id": "doc-004"
+              },
+              "vector": [
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "61c8e485-b8dd-55a6-a50c-a21277be1990",
+              "payload": {
+                "source_id": "doc-006",
+                "category": "security",
+                "year": 2026,
+                "visibility": "public"
+              },
+              "vector": [
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "722513f9-1a27-5ff7-946c-e26eb301093f",
+              "payload": {
+                "category": "operations",
+                "year": 2026,
+                "source_id": "doc-010",
+                "visibility": "public"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "9b979c43-288b-501b-9e02-bd1042e7ad26",
+              "payload": {
+                "year": 2025,
+                "source_id": "doc-005",
+                "visibility": "internal",
+                "category": "security"
+              },
+              "vector": [
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "afd25a86-a434-5984-9e02-b4c0a8a01fee",
+              "payload": {
+                "category": "security",
+                "visibility": "internal",
+                "year": 2026,
+                "source_id": "doc-011"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "b827f091-be98-5db5-b692-7ea38d10f2f3",
+              "payload": {
+                "category": "operations",
+                "visibility": "internal",
+                "year": 2025,
+                "source_id": "doc-002"
+              },
+              "vector": [
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "cf73eb71-42bb-5a1b-994c-c9141e6a3bb5",
+              "payload": {
+                "category": "operations",
+                "visibility": "public",
+                "source_id": "doc-003",
+                "year": 2026
+              },
+              "vector": [
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "eb988a8e-9af2-5d3c-a02a-234bd71a901a",
+              "payload": {
+                "visibility": "public",
+                "source_id": "doc-001",
+                "category": "operations",
+                "year": 2024
+              },
+              "vector": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "next_page_offset": null
+        },
+        "status": "ok",
+        "time": 0.002190527
+      }
+    },
+    "queries": [
+      {
+        "name": "all_operations",
+        "http": 200,
+        "actual": [
+          "doc-001",
+          "doc-002",
+          "doc-003",
+          "doc-010"
+        ],
+        "pass": true
+      },
+      {
+        "name": "public_security",
+        "http": 200,
+        "actual": [
+          "doc-004",
+          "doc-006"
+        ],
+        "pass": true
+      },
+      {
+        "name": "recent_public_analytics",
+        "http": 200,
+        "actual": [
+          "doc-009"
+        ],
+        "pass": true
+      },
+      {
+        "name": "empty_filter",
+        "http": 200,
+        "actual": [],
+        "pass": true
+      }
+    ]
+  },
+  {
+    "pod": "qdrant-2",
+    "collection": "vertex_restore_e08b_20261204t075524z",
+    "info": {
+      "http": 200,
+      "body": {
+        "result": {
+          "status": "green",
+          "optimizer_status": "ok",
+          "indexed_vectors_count": 0,
+          "points_count": 12,
+          "segments_count": 12,
+          "config": {
+            "params": {
+              "vectors": {
+                "size": 8,
+                "distance": "Cosine"
+              },
+              "shard_number": 6,
+              "replication_factor": 2,
+              "write_consistency_factor": 2,
+              "on_disk_payload": true
+            },
+            "hnsw_config": {
+              "m": 16,
+              "ef_construct": 100,
+              "full_scan_threshold": 10000,
+              "max_indexing_threads": 0,
+              "on_disk": false
+            },
+            "optimizer_config": {
+              "deleted_threshold": 0.2,
+              "vacuum_min_vector_number": 1000,
+              "default_segment_number": 0,
+              "max_segment_size": null,
+              "memmap_threshold": null,
+              "indexing_threshold": 10000,
+              "flush_interval_sec": 5,
+              "max_optimization_threads": null,
+              "prevent_unoptimized": null
+            },
+            "wal_config": {
+              "wal_capacity_mb": 32,
+              "wal_segments_ahead": 0,
+              "wal_retain_closed": 1
+            },
+            "quantization_config": null
+          },
+          "payload_schema": {},
+          "update_queue": {
+            "length": 0
+          },
+          "created_at": "2026-12-02T23:46:14.412Z"
+        },
+        "status": "ok",
+        "time": 0.001941484
+      }
+    },
+    "cluster": {
+      "http": 200,
+      "body": {
+        "result": {
+          "peer_id": 3607095608391327,
+          "shard_count": 6,
+          "local_shards": [
+            {
+              "shard_id": 0,
+              "points_count": 2,
+              "state": "Active"
+            },
+            {
+              "shard_id": 2,
+              "points_count": 2,
+              "state": "Active"
+            },
+            {
+              "shard_id": 3,
+              "points_count": 3,
+              "state": "Active"
+            },
+            {
+              "shard_id": 5,
+              "points_count": 2,
+              "state": "Active"
+            }
+          ],
+          "remote_shards": [
+            {
+              "shard_id": 0,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 1,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            },
+            {
+              "shard_id": 1,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 2,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            },
+            {
+              "shard_id": 2,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 3,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 3,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            },
+            {
+              "shard_id": 4,
+              "peer_id": 8872148042409462,
+              "state": "Active"
+            },
+            {
+              "shard_id": 4,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            },
+            {
+              "shard_id": 5,
+              "peer_id": 7449245371708253,
+              "state": "Active"
+            }
+          ],
+          "shard_transfers": []
+        },
+        "status": "ok",
+        "time": 0.000423327
+      }
+    },
+    "count": {
+      "http": 200,
+      "body": {
+        "result": {
+          "count": 12
+        },
+        "status": "ok",
+        "time": 0.001786119
+      }
+    },
+    "points": {
+      "http": 200,
+      "body": {
+        "result": {
+          "points": [
+            {
+              "id": "00408c55-93ee-5ab0-a1b5-670ed0453a54",
+              "payload": {
+                "source_id": "doc-009",
+                "year": 2026,
+                "visibility": "public",
+                "category": "analytics"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "1359b3df-53af-5b6f-9d44-7e9c7f786f08",
+              "payload": {
+                "visibility": "public",
+                "year": 2025,
+                "category": "analytics",
+                "source_id": "doc-012"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "34e096c4-d000-53af-8ced-221760cd97d9",
+              "payload": {
+                "year": 2024,
+                "category": "analytics",
+                "visibility": "public",
+                "source_id": "doc-007"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "3ed4038a-93db-58c2-bcf1-2bdebd9e1791",
+              "payload": {
+                "source_id": "doc-008",
+                "visibility": "internal",
+                "year": 2025,
+                "category": "analytics"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "605da8f6-903c-5941-95f1-b4b77d440550",
+              "payload": {
+                "visibility": "public",
+                "year": 2024,
+                "category": "security",
+                "source_id": "doc-004"
+              },
+              "vector": [
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "61c8e485-b8dd-55a6-a50c-a21277be1990",
+              "payload": {
+                "source_id": "doc-006",
+                "category": "security",
+                "year": 2026,
+                "visibility": "public"
+              },
+              "vector": [
+                0.0,
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "722513f9-1a27-5ff7-946c-e26eb301093f",
+              "payload": {
+                "category": "operations",
+                "year": 2026,
+                "source_id": "doc-010",
+                "visibility": "public"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "9b979c43-288b-501b-9e02-bd1042e7ad26",
+              "payload": {
+                "year": 2025,
+                "source_id": "doc-005",
+                "visibility": "internal",
+                "category": "security"
+              },
+              "vector": [
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "afd25a86-a434-5984-9e02-b4c0a8a01fee",
+              "payload": {
+                "category": "security",
+                "visibility": "internal",
+                "year": 2026,
+                "source_id": "doc-011"
+              },
+              "vector": [
+                0.0,
+                0.0,
+                0.0,
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "b827f091-be98-5db5-b692-7ea38d10f2f3",
+              "payload": {
+                "visibility": "internal",
+                "category": "operations",
+                "year": 2025,
+                "source_id": "doc-002"
+              },
+              "vector": [
+                0.9938837,
+                0.11043153,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "cf73eb71-42bb-5a1b-994c-c9141e6a3bb5",
+              "payload": {
+                "category": "operations",
+                "visibility": "public",
+                "source_id": "doc-003",
+                "year": 2026
+              },
+              "vector": [
+                0.9701425,
+                0.24253562,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "id": "eb988a8e-9af2-5d3c-a02a-234bd71a901a",
+              "payload": {
+                "visibility": "public",
+                "source_id": "doc-001",
+                "category": "operations",
+                "year": 2024
+              },
+              "vector": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "next_page_offset": null
+        },
+        "status": "ok",
+        "time": 0.002382326
+      }
+    },
+    "queries": [
+      {
+        "name": "all_operations",
+        "http": 200,
+        "actual": [
+          "doc-001",
+          "doc-002",
+          "doc-003",
+          "doc-010"
+        ],
+        "pass": true
+      },
+      {
+        "name": "public_security",
+        "http": 200,
+        "actual": [
+          "doc-004",
+          "doc-006"
+        ],
+        "pass": true
+      },
+      {
+        "name": "recent_public_analytics",
+        "http": 200,
+        "actual": [
+          "doc-009"
+        ],
+        "pass": true
+      },
+      {
+        "name": "empty_filter",
+        "http": 200,
+        "actual": [],
+        "pass": true
+      }
+    ]
+  }
+]

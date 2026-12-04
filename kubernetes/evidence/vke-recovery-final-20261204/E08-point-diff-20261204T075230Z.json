@@ -1,0 +1,203 @@
+[
+  {
+    "endpoint": "qdrant-0",
+    "source_count": 12,
+    "restored_count": 9,
+    "missing": [
+      {
+        "id": "61c8e485-b8dd-55a6-a50c-a21277be1990",
+        "payload": {
+          "source_id": "doc-006",
+          "category": "security",
+          "visibility": "public",
+          "year": 2026
+        },
+        "vector": [
+          0.0,
+          0.9701425,
+          0.24253562,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "9b979c43-288b-501b-9e02-bd1042e7ad26",
+        "payload": {
+          "source_id": "doc-005",
+          "category": "security",
+          "visibility": "internal",
+          "year": 2025
+        },
+        "vector": [
+          0.0,
+          0.9938837,
+          0.11043153,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "eb988a8e-9af2-5d3c-a02a-234bd71a901a",
+        "payload": {
+          "source_id": "doc-001",
+          "category": "operations",
+          "visibility": "public",
+          "year": 2024
+        },
+        "vector": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "extra_ids": [],
+    "payload_mismatch": [],
+    "vector_mismatch": []
+  },
+  {
+    "endpoint": "qdrant-1",
+    "source_count": 12,
+    "restored_count": 9,
+    "missing": [
+      {
+        "id": "61c8e485-b8dd-55a6-a50c-a21277be1990",
+        "payload": {
+          "source_id": "doc-006",
+          "visibility": "public",
+          "category": "security",
+          "year": 2026
+        },
+        "vector": [
+          0.0,
+          0.9701425,
+          0.24253562,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "9b979c43-288b-501b-9e02-bd1042e7ad26",
+        "payload": {
+          "year": 2025,
+          "source_id": "doc-005",
+          "visibility": "internal",
+          "category": "security"
+        },
+        "vector": [
+          0.0,
+          0.9938837,
+          0.11043153,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "eb988a8e-9af2-5d3c-a02a-234bd71a901a",
+        "payload": {
+          "visibility": "public",
+          "category": "operations",
+          "year": 2024,
+          "source_id": "doc-001"
+        },
+        "vector": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "extra_ids": [],
+    "payload_mismatch": [],
+    "vector_mismatch": []
+  },
+  {
+    "endpoint": "qdrant-2",
+    "source_count": 12,
+    "restored_count": 9,
+    "missing": [
+      {
+        "id": "61c8e485-b8dd-55a6-a50c-a21277be1990",
+        "payload": {
+          "source_id": "doc-006",
+          "category": "security",
+          "year": 2026,
+          "visibility": "public"
+        },
+        "vector": [
+          0.0,
+          0.9701425,
+          0.24253562,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "9b979c43-288b-501b-9e02-bd1042e7ad26",
+        "payload": {
+          "year": 2025,
+          "source_id": "doc-005",
+          "visibility": "internal",
+          "category": "security"
+        },
+        "vector": [
+          0.0,
+          0.9938837,
+          0.11043153,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "eb988a8e-9af2-5d3c-a02a-234bd71a901a",
+        "payload": {
+          "visibility": "public",
+          "source_id": "doc-001",
+          "category": "operations",
+          "year": 2024
+        },
+        "vector": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "extra_ids": [],
+    "payload_mismatch": [],
+    "vector_mismatch": []
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "pod": "qdrant-0",
+    "collection": "vertex_migration_v1",
+    "point_fidelity": true
+  },
+  {
+    "pod": "qdrant-0",
+    "collection": "vertex_restore_e08b_20261204t075524z",
+    "point_fidelity": true
+  },
+  {
+    "pod": "qdrant-1",
+    "collection": "vertex_migration_v1",
+    "point_fidelity": true
+  },
+  {
+    "pod": "qdrant-1",
+    "collection": "vertex_restore_e08b_20261204t075524z",
+    "point_fidelity": true
+  },
+  {
+    "pod": "qdrant-2",
+    "collection": "vertex_migration_v1",
+    "point_fidelity": true
+  },
+  {
+    "pod": "qdrant-2",
+    "collection": "vertex_restore_e08b_20261204t075524z",
+    "point_fidelity": true
+  }
+]

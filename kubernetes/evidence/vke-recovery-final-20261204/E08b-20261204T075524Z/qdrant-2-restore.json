@@ -1,0 +1,11 @@
+{
+  "pod": "qdrant-2",
+  "target": "vertex_restore_e08b_20261204t075524z",
+  "http_status": 200,
+  "elapsed_seconds": 8.131,
+  "response": {
+    "result": true,
+    "status": "ok",
+    "time": 6.532267917
+  }
+}
