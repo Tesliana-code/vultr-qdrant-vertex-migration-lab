@@ -4,7 +4,7 @@ This is the companion to VCD-2105. The original experimental configuration and e
 
 ## Offline verification (no cloud required)
 
-From the repository root:
+Run from the root of the article-alignment checkout, which contains the offline verifier. The older deployment pin below predates the verifier.
 
 ```bash
 python3 scripts/verify_exact_cosine.py
@@ -24,6 +24,12 @@ kubectl get storageclass
 ```
 
 ## Install
+
+For the VKE procedure, use the same configuration revision as the article. In your dedicated lab checkout:
+
+```bash
+git checkout a6a549f07ee52242bb514b1628e8002041c24535
+```
 
 Run all workstation commands from the repository root. Use a new security directory and namespace. Never commit the generated keys or credentials.
 
@@ -129,7 +135,31 @@ Expected source ID sets in fixture order: doc-001/002/003/010; doc-004/006; doc-
 
 ## Read availability and recovery
 
-On the disposable cluster only, record pod states and PVC UIDs/volume names, run the four queries on qdrant-0 and qdrant-1, confirm PVC retention, scale to two replicas, wait for qdrant-2 to disappear, and repeat. Scale back to three and repeat on all three peers. Compare IDs and PVC identities. See the [recorded experiment](kubernetes/evidence/vke-research-20261203/RESEARCH-RESULTS.md) and [final recovery conclusions](kubernetes/evidence/vke-recovery-final-20261204/FINAL-CONCLUSIONS.md).
+On the disposable cluster, record pod state and PVC UIDs and volume names. Run the four queries on qdrant-0 and qdrant-1 for a baseline.
+
+```bash
+kubectl -n qdrant get pods -o wide
+kubectl -n qdrant get pvc -o json
+kubectl -n qdrant get statefulset qdrant \
+  -o jsonpath='{.spec.persistentVolumeClaimRetentionPolicy}{"\n"}'
+```
+
+Confirm the PVC retention policy keeps claims on scale-down (Retain is the Kubernetes default when the policy is absent). Then run:
+
+```bash
+kubectl -n qdrant scale statefulset qdrant --replicas=2
+kubectl -n qdrant wait --for=delete pod/qdrant-2 --timeout=180s
+```
+
+Repeat the four queries on the two remaining peers. Restore capacity and wait for readiness:
+
+```bash
+kubectl -n qdrant scale statefulset qdrant --replicas=3
+kubectl -n qdrant rollout status statefulset/qdrant --timeout=300s
+kubectl -n qdrant get pvc -o json
+```
+
+Repeat the queries on all three peers. Compare IDs and confirm every PVC still points to the same volume and has the original UID. See the [recorded experiment](kubernetes/evidence/vke-research-20261203/RESEARCH-RESULTS.md) and [final recovery conclusions](kubernetes/evidence/vke-recovery-final-20261204/FINAL-CONCLUSIONS.md).
 
 For snapshots, suspend writes; create and download a collection snapshot from every originating peer using the authenticated session.
 
@@ -146,7 +176,21 @@ Compare against the API checksum. Preserve snapshots outside the cluster. A gree
 
 ## Cleanup
 
-After preserving data and verifying the dedicated context, uninstall the release, inspect retained PVCs, and delete the disposable namespace only if its data is no longer needed. Delete the dedicated VKE cluster and verify removal of associated billable storage. Do not execute cleanup on any shared or production cluster.
+Preserve the evidence and snapshots outside the cluster. On the dedicated disposable context, uninstall the release and inspect retained PVCs.
+
+```bash
+kubectl config current-context
+helm uninstall qdrant -n qdrant
+kubectl -n qdrant get pvc
+```
+
+Delete the namespace only when its data is disposable and the required backup has been verified.
+
+```bash
+kubectl delete namespace qdrant
+```
+
+Delete the dedicated VKE cluster in the Vultr Customer Portal and verify that associated block storage and any other billable resources are gone.
 
 ## Validation boundaries
 
