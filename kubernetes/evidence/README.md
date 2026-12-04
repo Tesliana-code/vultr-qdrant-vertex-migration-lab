@@ -37,5 +37,7 @@ Local verification of the consolidated Helm values,
 chart integrity, HTTPS client transport and TLS
 certificate generation.
 
+[Final article review notes](article-validation-20261204/FINAL-REVIEW.md) record subsequent offline checks and remaining validation boundaries. The original checksum manifest is unchanged.
+
 Historical experimental records are preserved
 without modification.
