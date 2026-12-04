@@ -1,0 +1,12 @@
+/qdrant-security/
+/snapshots/
+/kubeconfig*
+*.key
+*.pem
+*.snapshot
+.env
+.env.*
+api-key
+*.tgz
+__pycache__/
+*.pyc
