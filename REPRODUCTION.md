@@ -103,7 +103,8 @@ Expect six logical shards, twelve active replicas and twelve stored points. The 
 Repeat the following against each selected peer. The converter is specific to the fixture's categorical equality and year lower-bound filters.
 
 ```bash
-python3 - <<'PY' > /tmp/vcd2105-queries.jsonl
+QUERY_FILE=$(mktemp)
+python3 - <<'PY' > "$QUERY_FILE"
 import json
 from pathlib import Path
 for q in json.loads(Path("datasets/synthetic-v1/queries.json").read_text()):
@@ -120,8 +121,8 @@ while IFS= read -r body; do
   qapi /collections/vertex_migration_v1/points/query \
     -X POST -H 'Content-Type: application/json' --data "$body" || break
   printf '\n'
-done < /tmp/vcd2105-queries.jsonl
-rm -f /tmp/vcd2105-queries.jsonl
+done < "$QUERY_FILE"
+rm -f "$QUERY_FILE"
 ```
 
 Expected source ID sets in fixture order: doc-001/002/003/010; doc-004/006; doc-009; empty. Optional payload indexes are not part of the measured workload.
