@@ -1,3 +1,16 @@
+# Kubernetes deployment workspace
+
+The VKE experiments have been completed.
+
+For current results, see the [evidence index](evidence/README.md).
+For reproduction, use [values-article.yaml](values-article.yaml)
+and [network-policy-article.yaml](network-policy-article.yaml).
+
+The original preparation notes below are retained
+as historical documentation.
+
+---
+
 # Vultr Qdrant Kubernetes laboratory
 
 **Prepared, not deployed. No infrastructure costs incurred.** This directory is the starting configuration for assignment VCD-2105. It is **not production-ready** and must not be deployed without the gates below.

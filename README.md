@@ -1,15 +1,67 @@
-# Qdrant as a Vertex AI Vector Search alternative — VCD-2105
+# Qdrant Distributed Vector Search
 
-Private, reproducible technical experiment workspace for the Vultr documentation assignment.
+Reproducible engineering experiments for assignment VCD-2105.
 
-## Scope
+## Environment
 
-- Synthetic fixture input and exact source-to-target mapping
-- Local validation of IDs, vectors and filters
-- Future Kubernetes security, failover, backup and migration acceptance
+- Qdrant v1.20.2
+- Qdrant Helm chart 1.20.2
+- Kubernetes 1.37.2 on Vultr Kubernetes Engine
+- Three worker nodes, each with 2 vCPUs and 4 GB RAM
+- Three 40 GiB HDD persistent volumes
+- Six logical shards, replication factor two
+- Write consistency factor two
 
-The included dataset is synthetic. It does not represent a completed Google Cloud migration, Vertex AI index export, or actual production benchmark. Cloud tests and their observed output will be added only after execution.
+## Reproduction
 
-Run `python3 scripts/prepare_fixture.py` to regenerate the files in `datasets/synthetic-v1/` once the generator is installed in this repository. No API key or cloud account is needed for generation.
+| Component | Location |
+|---|---|
+| Validated Helm configuration | [values-article.yaml](kubernetes/values-article.yaml) |
+| NetworkPolicy | [network-policy-article.yaml](kubernetes/network-policy-article.yaml) |
+| TLS generation | [prepare_article_tls.sh](scripts/prepare_article_tls.sh) |
+| Synthetic dataset | [synthetic-v1](datasets/synthetic-v1/) |
+| Dataset generator | [prepare_fixture.py](scripts/prepare_fixture.py) |
+| Local validation | [test_qdrant_local.py](scripts/test_qdrant_local.py) |
+| Experimental evidence | [Evidence index](kubernetes/evidence/README.md) |
 
-Never commit secrets, account credentials, paid-cloud tokens, or customer data. The Vultr article remains in the separate private writing draft.
+## Experimental results
+
+| Experiment | Result |
+|---|---|
+| Kubernetes deployment | PASS |
+| Peer membership | 3/3 |
+| TLS and API authentication | PASS |
+| Synthetic data migration | 12/12 records |
+| Filtered retrieval | 4/4 scenarios |
+| Single-peer read availability | 28/28 requests |
+| Persistent volume identity | Preserved |
+| Snapshot integrity | 3/3 |
+| Initial distributed restore | FAIL |
+| Sequential snapshot restore | FAIL |
+| Targeted shard recovery | Functional PASS |
+| Final restored data fidelity | 12/12 records |
+| Expected restored replica topology | NOT MET |
+
+## Limitations
+
+The dataset is synthetic and does not originate
+from a live Google Vertex AI index.
+
+Targeted shard recovery required access to the
+intact source collection. Independent disaster
+recovery and degraded write availability were
+not established.
+
+The workload is intended for functional validation,
+not production-scale performance benchmarking.
+
+The VKE environment has been decommissioned.
+Subsequent article configuration checks were
+performed locally.
+
+## Security
+
+Credentials and private keys are excluded from
+the repository. The deployment is a laboratory
+configuration and requires workload-specific
+review before production use.
