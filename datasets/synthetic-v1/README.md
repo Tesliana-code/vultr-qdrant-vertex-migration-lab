@@ -54,7 +54,11 @@ If this repository is not cloned locally, use the script's documented
 for the Founder-observed 2026-12-01 run; that prior run used equivalent inline
 commands, not this later-added checker.
 
-## Real service acceptance criteria (not yet executed)
+## Offline exact cosine reference
+
+From the repository root, run `python3 scripts/verify_exact_cosine.py` to compute exhaustive cosine similarity from the original Vertex-format records and compare saved VKE responses. The reference does not use the expected IDs as its oracle. Three nonempty reference sets matched completely at k=10, and the empty case matched; this is not an ANN benchmark.
+
+## Proposed cross-service acceptance criteria (not executed as a paired Vertex/Qdrant experiment)
 
 1. Pin the actual Google and Qdrant service versions and similarity metric.
 2. Import the JSONL into a **new** isolated Vertex index; load the Qdrant
