@@ -41,6 +41,25 @@ Existing local kind-vcd2105 cluster, Kubernetes v1.36.1; Qdrant StatefulSet 3/3 
 - Exact point count before/after: 12/12
 - Result: PASS (sampled reads through surviving peer, stable top ID, replacement readiness, count). Not a node failure, write availability or post-recovery replica placement test.
 
-## Pending
+## Python SDK validation
 
-Python SDK execution and Kubernetes Helm upgrade with read-only secret remain unverified by these runs.
+Qdrant client v1.20.0 installed in a temporary Python virtual environment. Authenticated TLS connection to qdrant-0 through local port forwarding with temporary hostname resolution. Collection vcd2105_k8s_v1; query vector [0,0,1,0,0,0,0,0], category=analytics, visibility=public, year >= 2026.
+
+- Expected source IDs: ['doc-009']
+- Returned source IDs: ['doc-009']
+- Result: PASS. SDK query logic exercised against the local cluster, not the VKE in-cluster client endpoint; administrator credential used.
+
+## Helm read-only upgrade
+
+Local kind-vcd2105, Helm v4.3.1, chart 1.20.2 and Qdrant v1.20.2. Verified chart SHA-256 against the pinned archive checksum. Preserved existing release values, appended QDRANT__SERVICE__READ_ONLY_API_KEY referencing the new qdrant-readonly Secret, and upgraded the release.
+
+- Revision: 1 -> 2, deployed
+- StatefulSet: rolling update complete, three new pods, 3/3 Ready
+- Admin list: HTTP 200
+- Read-only list: HTTP 200
+- Read-only vector query: HTTP 200, expected top ID verified
+- Read-only upsert (empty batch): HTTP 403
+- Read-only deletion (nonexistent collection): HTTP 403
+- Exact point count after upgrade: 12, matching prior baseline
+- Result: PASS. Local configuration retained. No extra cloud resources. Scoped JWT enforcement, all-peer read-only requests, and full distributed snapshot recovery are outside these tests.
+
